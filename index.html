@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ボカロP図鑑</title>
-<meta name="claude:search" content="YouTubeチャンネルのURLから作ったボカロP(ボーカロイドプロデューサー)の図鑑ページ。カード形式で各Pの名前、登録者数、チャンネルの自己紹介、キーワードを一覧でき、検索や並び替えができる。">
+<meta name="claude:search" content="YouTubeチャンネルのURLから作ったボカロP(ボーカロイドプロデューサー)の図鑑ページ。カード形式で各Pの名前、アイコン、登録者数、チャンネルの自己紹介、キーワードを一覧でき、検索や登録者数順で並び替えができる。">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2233;--sub:#5d667d;--acc:#2bb3b0;--line:#dde2ee;--tag:#e3f6f5;--tagi:#157a78;--sub-bg:#f0f4f8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2233;--sub:#5d667d;--acc:#2bb3b0;--line:#dde2ee;--tag:#e3f6f5;--tagi:#157a78;--sub-bg:#eef2f9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151f;--card:#1c2132;--ink:#eef1fa;--sub:#a1a9c0;--acc:#4fd6d2;--line:#2c3350;--tag:#1d3a3b;--tagi:#7fe6e2;--sub-bg:#252b40}}
 :root[data-theme="dark"]{--bg:#12151f;--card:#1c2132;--ink:#eef1fa;--sub:#a1a9c0;--acc:#4fd6d2;--line:#2c3350;--tag:#1d3a3b;--tagi:#7fe6e2;--sub-bg:#252b40}
 html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -15,16 +15,8 @@ header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
 h1{margin:0;font-size:24px}
 h1 span{color:var(--acc)}
 .sub{color:var(--sub);font-size:13px;margin:4px 0 12px}
-.admin-box{display:none;gap:8px;flex-wrap:wrap;margin-bottom:12px;background:var(--card);padding:12px;border-radius:12px;border:2px dashed var(--acc);align-items:center}
-.admin-box.show{display:flex}
-.admin-title{width:100%;font-size:12px;font-weight:700;color:var(--acc);margin:0}
-.admin-box input{flex:1;min-width:180px;padding:8px 12px;font-size:14px;border-radius:8px}
-.admin-box button{padding:8px 14px;border-radius:8px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.admin-box button.sec{background:#e8337f}
-.admin-box button:disabled{opacity:.6;cursor:not-allowed}
-.api-status{width:100%;font-size:12px;color:var(--sub);margin:0}
 .controls{display:flex;gap:8px;flex-wrap:wrap}
-input{flex:1;min-width:200px;box-sizing:border-box;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+input[type="search"]{flex:1;min-width:200px;box-sizing:border-box;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 select{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-family:inherit;cursor:pointer}
 main{max-width:760px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-left:5px solid var(--acc)}
@@ -32,182 +24,199 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:12px}
 .no{font-size:12px;color:var(--acc);font-weight:700;letter-spacing:.08em}
 .subs{font-size:12px;font-weight:700;color:var(--ink);background:var(--sub-bg);padding:3px 10px;border-radius:99px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:4px}
 .subs span{color:var(--sub);font-weight:500;font-size:11px}
-.name{font-size:18px;font-weight:700;margin:4px 0 2px}
-.handle{font-size:12px;color:var(--sub)}
+.profile{display:flex;align-items:center;gap:12px;margin:8px 0 4px}
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--sub-bg);border:1px solid var(--line);flex-shrink:0}
+.avatar-fallback{width:48px;height:48px;border-radius:50%;background:var(--tag);color:var(--tagi);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;border:1px solid var(--line);flex-shrink:0}
+.profile-info{min-width:0;flex:1}
+.name{font-size:18px;font-weight:700;margin:0;line-height:1.3;word-break:break-word}
+.handle{font-size:12px;color:var(--sub);margin-top:2px}
 .desc{font-size:14px;margin:8px 0;white-space:pre-line}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.tags b{font-weight:500;font-size:12px;background:var(--tag);color:var(--tagi);padding:2px 9px;border-radius:99px}
 a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;font-weight:700;margin-top:4px}
 .empty{text-align:center;color:var(--sub);padding:24px}
-#pager{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 16px 40px;flex-wrap:wrap}.pg{min-width:40px;height:40px;border-radius:99px;border:0;background:transparent;color:var(--ink);font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}.pg.on{background:#e8337f;color:#fff}.dots{color:var(--sub);padding:0 4px}
+#pager{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 16px 40px;flex-wrap:wrap}
+.pg{min-width:40px;height:40px;border-radius:99px;border:0;background:transparent;color:var(--ink);font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.pg.on{background:#e8337f;color:#fff}
+.dots{color:var(--sub);padding:0 4px}
+
+/* 管理人用パネル（?admin 付与時のみ表示） */
+.admin-box{display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--card);border:2px dashed var(--acc);gap:8px;flex-wrap:wrap;align-items:center}
+.admin-box.show{display:flex}
+.admin-title{width:100%;font-size:13px;font-weight:700;color:var(--acc);margin:0 0 2px}
+.admin-box input{flex:1;min-width:200px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.admin-box button{padding:8px 14px;border-radius:8px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.admin-box button.sec{background:#e8337f}
+.admin-box button:disabled{opacity:.5;cursor:not-allowed}
+.api-status{width:100%;font-size:12px;color:var(--sub);margin:2px 0 0}
 </style>
 </head>
 <body>
 <header>
-<h1>ボカロP<span>図鑑</span></h1>
-<p class="sub" id="count"></p>
-<div class="admin-box" id="adminBox">
-  <p class="admin-title">🔧 管理人専用モード（一般ユーザーには表示されません）</p>
-  <input id="apikey" type="password" placeholder="YouTube Data API v3 キーを入力">
-  <button id="fetchBtn" type="button">1. 登録者数を最新化</button>
-  <button id="exportBtn" class="sec" type="button" disabled>2. 公開用HTMLを保存</button>
-  <p class="api-status" id="apiStatus">取得後に「公開用HTMLを保存」を押すと、全データが埋め込まれたHTMLがダウンロードされます。</p>
-</div>
-<div class="controls">
-  <input id="q" type="search" placeholder="名前・キーワードで検索">
-  <select id="sort" aria-label="並び替え">
-    <option value="no">図鑑No.順</option>
-    <option value="sub_desc">登録者数が多い順</option>
-    <option value="sub_asc">登録者数が少ない順</option>
-  </select>
-</div>
+  <h1>ボカロP<span>図鑑</span></h1>
+  <p class="sub" id="count"></p>
+  <div class="controls">
+    <input id="q" type="search" placeholder="名前・キーワードで検索">
+    <select id="sort" aria-label="並び替え">
+      <option value="no">図鑑No.順</option>
+      <option value="sub_desc">登録者数が多い順</option>
+      <option value="sub_asc">登録者数が少ない順</option>
+    </select>
+  </div>
+  <!-- 管理人用パネル（URL末尾に ?admin を付けた時だけ表示されます） -->
+  <div class="admin-box" id="adminBox">
+    <p class="admin-title">🔧 管理人モード（一般の閲覧者には表示されません）</p>
+    <input id="apiKey" type="password" placeholder="YouTube Data API v3 キーを入力">
+    <button id="fetchBtn" type="button">1. 登録者数・アイコンを最新化</button>
+    <button id="exportBtn" class="sec" type="button" disabled>2. 公開用HTMLを保存</button>
+    <p class="api-status" id="apiStatus">取得後に「公開用HTMLを保存」を押すと、全データが埋め込まれたHTMLがダウンロードされます。</p>
+  </div>
 </header>
 <main id="list"></main>
 <div id="pager"></div>
 <script>
 // データ配列 D の構造:
-// [0:名前, 1:ハンドル, 2:URL, 3:説明文, 4:タグ配列, 5:登録者数(API取得後に自動格納)]
+// [0:名前, 1:ハンドル, 2:URL, 3:説明文, 4:タグ配列, 5:登録者数, 6:アイコンURL]
 var D=[
-["深海オクト / B3F STUDIO","@octp0618","https://www.youtube.com/@octp0618","ボカロを作ってる系のタコです🐙",["タコ"],null],
-["もちゆ","@mochiY_U","https://www.youtube.com/@mochiy_u","",[],null],
-["暖炉P","@danlo0042","https://www.youtube.com/@danlo0042","鏡音リンレンと一緒にボカロPをしています。",["鏡音リン・レン"],null],
-["シラサギ タツ","@tatsu-shirasagi","https://www.youtube.com/@tatsu-shirasagi","感情にフォーカスした楽曲をお届け",["初音ミク","ダーク","ゲキヤク","カゼヒキ"],null],
-["ヒズミ零","@Hizumi_Rei","https://www.youtube.com/@hizumi_rei","詳しくはニコニコ動画を見てください",["スピードコア","リミックス","ダークポップ"],null],
-["Aliey:S","@s_Aliey","https://www.youtube.com/@s_aliey","VOCALOID Producer\nmake music / draw illustration / make movie",["作曲","イラスト","映像"],null],
-["Ryu","@Ryu-jq5tn","https://www.youtube.com/@ryu-jq5tn","作曲しています。",["作曲"],null],
-["Roji","@Roji64","https://www.youtube.com/@roji64","👁️‍🗨️",[],null],
-["Sumia","@Sumia","https://www.youtube.com/@sumia","VOCALOID Producer(無所属)\n2002年4月19日生まれ、活動地域は日本。楽曲制作の依頼受付あり。",["初音ミク","無所属"],null],
-["冬館","@冬館","https://www.youtube.com/channel/UCopmMaej9hFUtYQVnLGyuPg","",[],null],
-["Sohbana","@sohbanasick","https://www.youtube.com/@sohbanasick","",[],null],
-["wotaku","@wotaku","https://www.youtube.com/@wotaku","",[],null],
-["エハラミオリ","@eharamiori","https://www.youtube.com/@eharamiori","",[],null],
-["ほいっぷ / WhiP","@whipwhip23","https://www.youtube.com/@whipwhip23","ボカロ曲とか書いてます。",["初音ミク"],null],
-["奏","@kanade_desuuuu","https://www.youtube.com/@kanade_desuuuu","ボカロP / 映像",["Hyperpop","VOCALOID"],null],
-["いのうつはSA","@nantoka_SA","https://www.youtube.com/@nantoka_sa","",[],null],
-["ぽんず / Ponzu","@ponzu_1612","https://www.youtube.com/@ponzu_1612","",["初音ミク","EDM","プロセカ","だだっこぱんだ"],null],
-["結サ","@結サ","https://www.youtube.com/channel/UCyyE664q4A0EjfzcVoYE8ew","ゆいさです。曲を作ります。",[],null],
-["まかろり","@macaronipuberty","https://www.youtube.com/@macaronipuberty","音楽が好きです。",[],null],
-["syudou","@syudou_official","https://www.youtube.com/@syudou_official","シンガーソングライター/ボカロP",["初音ミク","うっせぇわ","プロジェクトセカイ"],null],
-["すりぃ","@THREEE_0303","https://www.youtube.com/@threee_0303","音楽やってます。歌ったりもします。\n次のライブ: ワンマン「THREEE CHEERS FOR THREEE vol.4」2027年3月3日 Zepp Shinjuku",["ライブ"],null],
-["Ayase","@AyaseOfficial","https://www.youtube.com/@ayaseofficial","シンガーソングライター / ボカロP / YOASOBIのコンポーザー",["YOASOBI","JPOP"],null],
-["烏賊村","@ikamura","https://www.youtube.com/@ikamura","細々とVOCALOID楽曲を作っている烏賊です。",["VOCALOID"],null],
-["ﾅﾙﾆﾅﾙ","@naruninaaaaaru","https://www.youtube.com/@naruninaaaaaru","テストをいっぱい受ける人外創造家 ボカロPになる",[],null],
-["Agate","@Agate_Saba_","https://www.youtube.com/@agate_saba_","I make not so bright vocaloids.\n2023年3月9日から活動開始。",["初音ミク","歌愛ユキ","ダーク","ゲキヤク","カゼヒキ"],null],
-["isonosuke","@iso_nosuke","https://www.youtube.com/@iso_nosuke","",[],null],
-["ki-you(キユウ)","@ki-you-nh7et","https://www.youtube.com/@ki-you-nh7et","作詞作曲編曲|VOCALOID",["VOCALOID"],null],
-["佐倉流星","@sakuraryusei77","https://www.youtube.com/@sakuraryusei77","ボカロP",[],null],
-["nogi","@nogi_utau","https://www.youtube.com/@nogi_utau","VOCALOID/UTAU/CeVIO/SynthV - producer",["VOCALOID","UTAU","CeVIO","SynthV"],null],
-["誘月シキ","@shiki-vocaloid","https://www.youtube.com/@shiki-vocaloid","ユヅキシキと申します、よろしくお願い致します。",["オリジナル曲","VOCALOID"],null],
-["BaKoBaKE","@bakobake29","https://www.youtube.com/@bakobake29","バコ化けです。",[],null],
-["shino","@shi_no_music","https://www.youtube.com/@shi_no_music","自由に曲を作って楽しんでいます",["初音ミク","匿名希望"],null],
-["灰雲ゆきの","@yukino_hagumo","https://www.youtube.com/@yukino_hagumo","はぐもゆきの(Hagumo Yukino)です。ダークなぼかうたを作っています。\n作曲 / 作詞 / 編曲 / 動画 / MIX / 歌ってみた",["ダーク","ぼかうた"],null],
-["テレピン","@turpentine96","https://www.youtube.com/@turpentine96","music illustration",["イラスト"],null],
-["otone","@otone1009","https://www.youtube.com/@otone1009","やりたいことをやる。偽音楽家。\n2025年3月に作曲、作詞などを開始。電子音を使用した音楽。",["電子音"],null],
-["Tokyo Manaka","@tokyomanaka","https://www.youtube.com/@tokyomanaka","\"Tokyo Late Night Pop\"\nMusic Producer / Vocaloid Producer",["Tokyo Late Night Pop"],null],
-["佐藤ちなみに","@Chinamini_SatoP","https://www.youtube.com/@chinamini_satop","ボカロPです。",["初音ミク","可不","鏡音リン・レン","オリジナル曲"],null],
-["鯖頭","@Savahead","https://www.youtube.com/@savahead","ボカロッペ",[],null],
-["只野 楓 / Kaede Tadano","@a4_official_","https://www.youtube.com/@a4_official_","Official YouTube Channel",[],null],
-["夢ノ跡 / Yumenoato","@DreamTrace_404","https://www.youtube.com/@dreamtrace_404","Hello world.",["ノスタルジック","Liminal Space","エレクトロニック","Lo-Fi"],null],
-["Haru","@HaruzoraNote","https://www.youtube.com/@haruzoranote","ボカロP / シンガーソングライター",["オリジナル曲","VOCALOID"],null],
-["ツミキ / NOMELON NOLEMON","@tsumiki_NOMELONNOLEMON","https://www.youtube.com/@tsumiki_nomelonnolemon","tsumiki / NOMELON NOLEMON",["ノーメロ","みきまりあ"],null],
-["namigroove","@namigroove","https://www.youtube.com/@namigroove","ずんだもんとR&Bが好き。映像制作やDJ、サックス演奏もこなす。\n代表作「ZundaPartyNight」",["ずんだもん","R&B","サックス","可不","初音ミク"],null],
-["アドミオリ","@adomiori","https://www.youtube.com/@adomiori","素直さを、音にする。エレクトロを軸に、ジャンルを横断しながら楽曲を作る music creator。",["エレクトロ","VOCALOID"],null],
-["nanashiPofficial","@nanashi-p0fficial","https://www.youtube.com/@nanashi-p0fficial","",[],null],
-["そーいち","@ooa21","https://www.youtube.com/@ooa21","何故かぼっちPということになっている、そーいちです。音楽を作っています。",["Project Loserz","デスメタル","ヘヴィメタル","鏡音リン・レン"],null],
-["yume.","@yume_period","https://www.youtube.com/@yume_period","",[],null],
-["柏木カレキ / Kareki Kashiwagi","@kareki_","https://www.youtube.com/@kareki_","I'm a VOCALOID producer.",["VOCALOID"],null],
-["めねらうす","@menerausu-m","https://www.youtube.com/@menerausu-m","曲作ってます。",[],null],
-["梨本うい","@nashimoto_ui","https://www.youtube.com/@nashimoto_ui","ボカロ曲を作っている。【あらいやかしこ】【モノノケノノモ】というバンドもやっている。",["バンド","あらいやかしこ","モノノケノノモ"],null],
-["Nomya / ノーミヤ","@Nomya.nomiya","https://www.youtube.com/@nomya.nomiya","音楽を作っています。一部MVでAI生成の画像・イラストを使用。楽曲制作・映像編集・演出構成は自身で行っている。",["初音ミク","重音テト","オリジナル曲"],null],
-["Aimai_TenkiYoho / ruu","@ruu_jellyfish","https://www.youtube.com/@ruu_jellyfish","The weather tomorrow will probably be rainy.",["初音ミク","IA","音街ウナ","あいまい天気予報"],null],
-["じょるじん","@joruzin","https://www.youtube.com/@joruzin","童話や神話、逸話などを黒く染めて曲にします。",["童話","神話","ダーク"],null],
-["toAnga(とある軽音楽部)","@とある軽音楽部","https://www.youtube.com/channel/UC9wop-TdweOQppVb2-qutGg","ボカロPが率いる日本のインディペンデント音楽プロジェクト。ボカロ、ギター、ベースでオリジナル曲を制作。",["VOCALOID","ギター","ベース"],null],
-["zensen","@zensen9","https://www.youtube.com/@zensen9","Electro Swing DJ / Composer",["エレクトロスウィング","ハウス"],null],
-["なぞめいた","@なぞめいた","https://www.youtube.com/channel/UCo1tkFqPPDNwaE2AVcuydfg","こんにちは~ボカロpなぞめいたです🌱",[],null],
-["清水コウ / Kou Shimizu","@kou_shimizu_","https://www.youtube.com/@kou_shimizu_","VOCALOID Producer : コウ",["初音ミク","CeVIO","Charis Records","忘却日記","メアの教育"],null],
-["ティル","@Tills_Ulenspegel","https://www.youtube.com/@tills_ulenspegel","世界を征服するまで！",["初音ミク","ラップ","ダーク"],null],
-["ウニ座","@nnuniza","https://www.youtube.com/@nnuniza","",[],null],
-["Singh","@Singh_Vocaloid","https://www.youtube.com/@singh_vocaloid","ボカロ曲をのんびりつくります",[],null],
-["LadyMonsters.(レディモス)","@LadyMonsters","https://www.youtube.com/@ladymonsters","LadyMonsters.／レディモス",["LM."],null],
-["ごーぶす","@GoBSOfficial","https://www.youtube.com/@gobsofficial","僕の作った曲を聴いてもらうところです。みんな聴いてね！",["VOCALOID"],null],
-["あばらや / avaraya","@avaraya","https://www.youtube.com/@avaraya","VOCALOID PRODUCER / 19 yo",[],null],
-["多色餅 / Tashokumochi","@TashokuMochi","https://www.youtube.com/@tashokumochi","メインは作った曲の投稿。毎月4日に新曲を投稿している。",["毎月4日投稿"],null],
-["灰色ねむり","@hp_0_nemui","https://www.youtube.com/@hp_0_nemui","",[],null],
-["すこっぷ","@scopscop35","https://www.youtube.com/@scopscop35","VOCALOID楽曲を発表している。",["VOCALOID"],null],
-["Shu","@ShuMusic","https://www.youtube.com/@shumusic","エレクトロ×キャッチー×リアルな音楽。東京生まれの音楽プロデューサー/DJ。EDM中心のトラック制作から、2021年8月にボカロPとしても活動開始。ボカコレ2022秋ルーキー2位、ボカ学代表。",["EDM","ボカロック","巡音ルカ","初音ミク","鏡音リン","授業参観P"],null],
-["メージ","@メージ-mege","https://www.youtube.com/channel/UC9vm--vrvpNVBCRsDPLoUjA","作曲&お絵描き。#ボカロ #DTM #ChaoticPops",["ChaoticPops","DTM","アナログホラー","初音ミク"],null],
-["ジョウ","@ジョウ-i9k","https://www.youtube.com/channel/UCXz5km2S8qCY-QxGzwdtFxQ","",[],null],
-["廉","@ren_suimin","https://www.youtube.com/@ren_suimin","ボカロP",[],null],
-["𓂋𓅱𓈖𓍯","@Runo_fantery","https://www.youtube.com/@runo_fantery","",[],null],
-["うつのき","@utunoki","https://www.youtube.com/@utunoki","",[],null],
-["ろーある","@Loar","https://www.youtube.com/@loar","ボカロP始めました。",[],null],
-["appy","@appy_7","https://www.youtube.com/@appy_7","音楽、おひとりさま。#Vocaloid_HIPHOP",["ボカロヒップホップ"],null],
-["ぬろあー","@2u6oA","https://www.youtube.com/@2u6oa","過去動画は再生リストから見れます。",[],null],
-["ik1ru","@ik1ru.s","https://www.youtube.com/@ik1ru.s","ただ音楽をやってる人間です",[],null],
-["はねるさかな","@hanerusakana","https://www.youtube.com/@hanerusakana","音楽をつくります。",[],null],
-["にほしか","@niho_sika","https://www.youtube.com/@niho_sika","🎧🎵",[],null],
-["rinri","@rnr_0e","https://www.youtube.com/@rnr_0e","music / rinri",[],null],
-["クラツ / Kuratu","@kuratu3641","https://www.youtube.com/@kuratu3641","歌と絵をつくっている。",["歌","イラスト"],null],
-["かんてわいく","@kanteac_xxx","https://www.youtube.com/@kanteac_xxx","クラップ音が好きです",["クラップ音"],null],
-["くりたにか","@kritannica","https://www.youtube.com/@kritannica","",["琴葉茨・葵","春日部つむぎ","VOICEROID","A.I.VOICE","VOICEVOX","VOCALOID"],null],
-["ラズロ / Lazlo","@Lazlo_34","https://www.youtube.com/@lazlo_34","ラズロといいます(LazloでもラズロでもOK)。一部の楽曲ではピアプロからイラストを借りている。",[],null],
-["EvillBearP","@EvillBearP","https://www.youtube.com/@evillbearp","ボカロP兼低音系歌い手。最近DTMを始めた。プロセカの創作譜面も作っている。MVを作ってくれる人を募集中。",["低音系歌い手","DTM","プロセカ"],null],
-["虚血メト","@kyoketsumeto","https://www.youtube.com/@kyoketsumeto","",["VOCALOID"],null],
-["爪楊枝地獄","@爪楊枝地獄","https://www.youtube.com/channel/UCLqfzs64vxMPAa9d4xx9yoQ","音楽を作ります",["カリカヌル女子子","ボカロ"],null],
-["kyiku","@ky1ku0903","https://www.youtube.com/@ky1ku0903","音楽",[],null],
-["ユウヒ / YUUHI","@Yuuhi-m2c","https://www.youtube.com/@yuuhi-m2c","ユウヒです。音楽を作ります！",[],null],
-["卯花ロク / Uka Roku","@ukaroku","https://www.youtube.com/@ukaroku","",[],null],
-["橘レイ / tachibana_rei","@tachibana_rei","https://www.youtube.com/@tachibana_rei","創作",[],null],
-["AYMR","@AYMR5150","https://www.youtube.com/@aymr5150","",[],null],
-["A_II","@a_ii1463","https://www.youtube.com/@a_ii1463","",[],null],
-["まれん","@ik_maren","https://www.youtube.com/@ik_maren","アート、いろいろやるよ〜",["初音ミク","可不","ピアノ","オリジナル曲"],null],
-["クワガタP / kuwagataP","@kuwagataP","https://www.youtube.com/@kuwagatap","オフィシャルチャンネル。",["初音ミク","重音テト","巡音ルカ","Synthesizer V"],null],
-["ukaihi","@ukaihi","https://www.youtube.com/@ukaihi","",[],null],
-["りきあ / Lichia","@Lichia-official","https://www.youtube.com/@lichia-official","冷たい音楽が好きで作っている。\n2025年11月21日から活動。",["初音ミク","Piano Rock","オリジナル曲"],null],
-["シグレコード","@SHIGURECODE","https://www.youtube.com/@shigurecode","ボカロP、サウンドクリエイター",["ボカロック","DTM","MV"],null],
-["かびょう。","@かびょう","https://www.youtube.com/channel/UCAhFlc5i5OVPoGkE6RqGYxQ","ボカロ曲(広義)を作っていきます",["VOCALOID"],null],
-["未確認作曲体","@未確認作曲体","https://www.youtube.com/channel/UChqUnIuN7D5wW8XOOdj-eVw","",[],null],
-["サダコルカ","@sadakorka","https://www.youtube.com/@sadakorka","音楽。ENG/JPN OK。クレジット明記のカバーやリミックスなどの二次創作はOK。",[],null],
-["ユギカ","@yugica","https://www.youtube.com/@yugica","ダークな曲が好き。VOCALOIDで曲を作ります。",["ダーク","鳴花ミコト","ラブソング"],null],
-["ムオンリンネ","@ムオンリンネ","https://www.youtube.com/channel/UCaDQKfAd86vTQ7Mb7P8m7UQ","色んな曲を作っていきたい。",["初音ミク","MEIKO","巡音ルカ","裏命","ゲキヤク"],null],
-["羽生まゐご / Maigo Hanyuu","@maigo_hanyuu","https://www.youtube.com/@maigo_hanyuu","Maigo Hanyuu official channel",[],null],
-["ネコノネゴト","@nekon1goto","https://www.youtube.com/@nekon1goto","MoffとBistenによる楽曲制作ユニット。",["ユニット"],null],
-["アル","@al_vocaloP","https://www.youtube.com/@al_vocalop","頑張って歌を作っている。",[],null],
-["Adeliae","@Adeliae","https://www.youtube.com/@adeliae","誰も聞いたことのない曲をつくります🐧",["初音ミク","可不","重音テト","歌愛ユキ","プロセカ"],null],
-["怪怪HEX","@怪怪HEX","https://www.youtube.com/channel/UCUN-MH7NltF7ug_pW_WuV6g","平目 季祥とまぼろし電波によるホラー音楽制作ユニット。",["ホラー","ユニット"],null],
-["SALVA.","@agepasomaso","https://www.youtube.com/@agepasomaso","自作曲を投稿している。ほとんどの曲はVOCALOIDが歌っている。投稿頻度は不定期。",["VOCALOID"],null],
-["&23 / Tsumi","@_23_tsumi_","https://www.youtube.com/@_23_tsumi_","ツミです。作曲します。",["ボカロ","オリジナル曲"],null],
-["T0S","@T0S666","https://www.youtube.com/@t0s666","T0S(ティーゼロエス)と書いてトス。作曲、歌、ギターをしている。",["重音テト","エレクトロスウィング","ダブステップ","メタル"],null],
-["Viviα","@Vivi-xi4jk","https://www.youtube.com/@vivi-xi4jk","びびあです。",[],null],
-["子羊 / straysheep","@straysheep","https://www.youtube.com/@straysheep","よろしくお願いいたします。",["VOCALOID","ニコニコ"],null],
-["Fuyuuu","@fuyuuu_xxx","https://www.youtube.com/@fuyuuu_xxx","",["VOCALOID","初音ミク","星界"],null],
-["SLAVE.V-V-R","@SLAVE.V-V-R","https://www.youtube.com/@slave.v-v-r","代表作:『んっあっあっ。』『私の恋はヘルファイア』『LaVI-Bavellabion』(魔法少女ノ魔女裁判 主題歌)",["VOCALOID"],null],
-["中山翔吾 / 七紙","@SevenByFourStudio","https://www.youtube.com/@sevenbyfourstudio","七紙(しちし)",[],null],
-["原口沙輔","@sasuke_haraguchi","https://www.youtube.com/@sasuke_haraguchi","",[],null],
-["Umicha","@umibeno_chaya","https://www.youtube.com/@umibeno_chaya","琴葉姉妹(琴葉茜・葵)で作曲。MV制作や楽譜づくりもしている。",["琴葉姉妹","VOICEROID","VOCALOID","MV"],null],
-["にくらむ。","@29RAMRAM","https://www.youtube.com/@29ramram","曲やMV、アニメーション動画を投稿している。",["MV","アニメーション"],null],
-["pupa","@pupa-r4j","https://www.youtube.com/@pupa-r4j","",[],null]
+["深海オクト / B3F STUDIO","@octp0618","https://www.youtube.com/@octp0618","ボカロを作ってる系のタコです🐙",["タコ"],null,""],
+["もちゆ","@mochiY_U","https://www.youtube.com/@mochiy_u","",[],null,""],
+["暖炉P","@danlo0042","https://www.youtube.com/@danlo0042","鏡音リンレンと一緒にボカロPをしています。",["鏡音リン・レン"],null,""],
+["シラサギ タツ","@tatsu-shirasagi","https://www.youtube.com/@tatsu-shirasagi","感情にフォーカスした楽曲をお届け",["初音ミク","ダーク","ゲキヤク","カゼヒキ"],null,""],
+["ヒズミ零","@Hizumi_Rei","https://www.youtube.com/@hizumi_rei","詳しくはニコニコ動画を見てください",["スピードコア","リミックス","ダークポップ"],null,""],
+["Aliey:S","@s_Aliey","https://www.youtube.com/@s_aliey","VOCALOID Producer\nmake music / draw illustration / make movie",["作曲","イラスト","映像"],null,""],
+["Ryu","@Ryu-jq5tn","https://www.youtube.com/@ryu-jq5tn","作曲しています。",["作曲"],null,""],
+["Roji","@Roji64","https://www.youtube.com/@roji64","👁️‍🗨️",[],null,""],
+["Sumia","@Sumia","https://www.youtube.com/@sumia","VOCALOID Producer(無所属)\n2002年4月19日生まれ、活動地域は日本。楽曲制作の依頼受付あり。",["初音ミク","無所属"],null,""],
+["冬館","@冬館","https://www.youtube.com/channel/UCopmMaej9hFUtYQVnLGyuPg","",[],null,""],
+["Sohbana","@sohbanasick","https://www.youtube.com/@sohbanasick","",[],null,""],
+["wotaku","@wotaku","https://www.youtube.com/@wotaku","",[],null,""],
+["エハラミオリ","@eharamiori","https://www.youtube.com/@eharamiori","",[],null,""],
+["ほいっぷ / WhiP","@whipwhip23","https://www.youtube.com/@whipwhip23","ボカロ曲とか書いてます。",["初音ミク"],null,""],
+["奏","@kanade_desuuuu","https://www.youtube.com/@kanade_desuuuu","ボカロP / 映像",["Hyperpop","VOCALOID"],null,""],
+["いのうつはSA","@nantoka_SA","https://www.youtube.com/@nantoka_sa","",[],null,""],
+["ぽんず / Ponzu","@ponzu_1612","https://www.youtube.com/@ponzu_1612","",["初音ミク","EDM","プロセカ","だだっこぱんだ"],null,""],
+["結サ","@結サ","https://www.youtube.com/channel/UCyyE664q4A0EjfzcVoYE8ew","ゆいさです。曲を作ります。",[],null,""],
+["まかろり","@macaronipuberty","https://www.youtube.com/@macaronipuberty","音楽が好きです。",[],null,""],
+["syudou","@syudou_official","https://www.youtube.com/@syudou_official","シンガーソングライター/ボカロP",["初音ミク","うっせぇわ","プロジェクトセカイ"],null,""],
+["すりぃ","@THREEE_0303","https://www.youtube.com/@threee_0303","音楽やってます。歌ったりもします。\n次のライブ: ワンマン「THREEE CHEERS FOR THREEE vol.4」2027年3月3日 Zepp Shinjuku",["ライブ"],null,""],
+["Ayase","@AyaseOfficial","https://www.youtube.com/@ayaseofficial","シンガーソングライター / ボカロP / YOASOBIのコンポーザー",["YOASOBI","JPOP"],null,""],
+["烏賊村","@ikamura","https://www.youtube.com/@ikamura","細々とVOCALOID楽曲を作っている烏賊です。",["VOCALOID"],null,""],
+["ﾅﾙﾆﾅﾙ","@naruninaaaaaru","https://www.youtube.com/@naruninaaaaaru","テストをいっぱい受ける人外創造家 ボカロPになる",[],null,""],
+["Agate","@Agate_Saba_","https://www.youtube.com/@agate_saba_","I make not so bright vocaloids.\n2023年3月9日から活動開始。",["初音ミク","歌愛ユキ","ダーク","ゲキヤク","カゼヒキ"],null,""],
+["isonosuke","@iso_nosuke","https://www.youtube.com/@iso_nosuke","",[],null,""],
+["ki-you(キユウ)","@ki-you-nh7et","https://www.youtube.com/@ki-you-nh7et","作詞作曲編曲|VOCALOID",["VOCALOID"],null,""],
+["佐倉流星","@sakuraryusei77","https://www.youtube.com/@sakuraryusei77","ボカロP",[],null,""],
+["nogi","@nogi_utau","https://www.youtube.com/@nogi_utau","VOCALOID/UTAU/CeVIO/SynthV - producer",["VOCALOID","UTAU","CeVIO","SynthV"],null,""],
+["誘月シキ","@shiki-vocaloid","https://www.youtube.com/@shiki-vocaloid","ユヅキシキと申します、よろしくお願い致します。",["オリジナル曲","VOCALOID"],null,""],
+["BaKoBaKE","@bakobake29","https://www.youtube.com/@bakobake29","バコ化けです。",[],null,""],
+["shino","@shi_no_music","https://www.youtube.com/@shi_no_music","自由に曲を作って楽しんでいます",["初音ミク","匿名希望"],null,""],
+["灰雲ゆきの","@yukino_hagumo","https://www.youtube.com/@yukino_hagumo","はぐもゆきの(Hagumo Yukino)です。ダークなぼかうたを作っています。\n作曲 / 作詞 / 編曲 / 動画 / MIX / 歌ってみた",["ダーク","ぼかうた"],null,""],
+["テレピン","@turpentine96","https://www.youtube.com/@turpentine96","music illustration",["イラスト"],null,""],
+["otone","@otone1009","https://www.youtube.com/@otone1009","やりたいことをやる。偽音楽家。\n2025年3月に作曲、作詞などを開始。電子音を使用した音楽。",["電子音"],null,""],
+["Tokyo Manaka","@tokyomanaka","https://www.youtube.com/@tokyomanaka","\"Tokyo Late Night Pop\"\nMusic Producer / Vocaloid Producer",["Tokyo Late Night Pop"],null,""],
+["佐藤ちなみに","@Chinamini_SatoP","https://www.youtube.com/@chinamini_satop","ボカロPです。",["初音ミク","可不","鏡音リン・レン","オリジナル曲"],null,""],
+["鯖頭","@Savahead","https://www.youtube.com/@savahead","ボカロッペ",[],null,""],
+["只野 楓 / Kaede Tadano","@a4_official_","https://www.youtube.com/@a4_official_","Official YouTube Channel",[],null,""],
+["夢ノ跡 / Yumenoato","@DreamTrace_404","https://www.youtube.com/@dreamtrace_404","Hello world.",["ノスタルジック","Liminal Space","エレクトロニック","Lo-Fi"],null,""],
+["Haru","@HaruzoraNote","https://www.youtube.com/@haruzoranote","ボカロP / シンガーソングライター",["オリジナル曲","VOCALOID"],null,""],
+["ツミキ / NOMELON NOLEMON","@tsumiki_NOMELONNOLEMON","https://www.youtube.com/@tsumiki_nomelonnolemon","tsumiki / NOMELON NOLEMON",["ノーメロ","みきまりあ"],null,""],
+["namigroove","@namigroove","https://www.youtube.com/@namigroove","ずんだもんとR&Bが好き。映像制作やDJ、サックス演奏もこなす。\n代表作「ZundaPartyNight」",["ずんだもん","R&B","サックス","可不","初音ミク"],null,""],
+["アドミオリ","@adomiori","https://www.youtube.com/@adomiori","素直さを、音にする。エレクトロを軸に、ジャンルを横断しながら楽曲を作る music creator。",["エレクトロ","VOCALOID"],null,""],
+["nanashiPofficial","@nanashi-p0fficial","https://www.youtube.com/@nanashi-p0fficial","",[],null,""],
+["そーいち","@ooa21","https://www.youtube.com/@ooa21","何故かぼっちPということになっている、そーいちです。音楽を作っています。",["Project Loserz","デスメタル","ヘヴィメタル","鏡音リン・レン"],null,""],
+["yume.","@yume_period","https://www.youtube.com/@yume_period","",[],null,""],
+["柏木カレキ / Kareki Kashiwagi","@kareki_","https://www.youtube.com/@kareki_","I'm a VOCALOID producer.",["VOCALOID"],null,""],
+["めねらうす","@menerausu-m","https://www.youtube.com/@menerausu-m","曲作ってます。",[],null,""],
+["梨本うい","@nashimoto_ui","https://www.youtube.com/@nashimoto_ui","ボカロ曲を作っている。【あらいやかしこ】【モノノケノノモ】というバンドもやっている。",["バンド","あらいやかしこ","モノノケノノモ"],null,""],
+["Nomya / ノーミヤ","@Nomya.nomiya","https://www.youtube.com/@nomya.nomiya","音楽を作っています。一部MVでAI生成の画像・イラストを使用。楽曲制作・映像編集・演出構成は自身で行っている。",["初音ミク","重音テト","オリジナル曲"],null,""],
+["Aimai_TenkiYoho / ruu","@ruu_jellyfish","https://www.youtube.com/@ruu_jellyfish","The weather tomorrow will probably be rainy.",["初音ミク","IA","音街ウナ","あいまい天気予報"],null,""],
+["じょるじん","@joruzin","https://www.youtube.com/@joruzin","童話や神話、逸話などを黒く染めて曲にします。",["童話","神話","ダーク"],null,""],
+["toAnga(とある軽音楽部)","@とある軽音楽部","https://www.youtube.com/channel/UC9wop-TdweOQppVb2-qutGg","ボカロPが率いる日本のインディペンデント音楽プロジェクト。ボカロ、ギター、ベースでオリジナル曲を制作。",["VOCALOID","ギター","ベース"],null,""],
+["zensen","@zensen9","https://www.youtube.com/@zensen9","Electro Swing DJ / Composer",["エレクトロスウィング","ハウス"],null,""],
+["なぞめいた","@なぞめいた","https://www.youtube.com/channel/UCo1tkFqPPDNwaE2AVcuydfg","こんにちは~ボカロpなぞめいたです🌱",[],null,""],
+["清水コウ / Kou Shimizu","@kou_shimizu_","https://www.youtube.com/@kou_shimizu_","VOCALOID Producer : コウ",["初音ミク","CeVIO","Charis Records","忘却日記","メアの教育"],null,""],
+["ティル","@Tills_Ulenspegel","https://www.youtube.com/@tills_ulenspegel","世界を征服するまで！",["初音ミク","ラップ","ダーク"],null,""],
+["ウニ座","@nnuniza","https://www.youtube.com/@nnuniza","",[],null,""],
+["Singh","@Singh_Vocaloid","https://www.youtube.com/@singh_vocaloid","ボカロ曲をのんびりつくります",[],null,""],
+["LadyMonsters.(レディモス)","@LadyMonsters","https://www.youtube.com/@ladymonsters","LadyMonsters.／レディモス",["LM."],null,""],
+["ごーぶす","@GoBSOfficial","https://www.youtube.com/@gobsofficial","僕の作った曲を聴いてもらうところです。みんな聴いてね！",["VOCALOID"],null,""],
+["あばらや / avaraya","@avaraya","https://www.youtube.com/@avaraya","VOCALOID PRODUCER / 19 yo",[],null,""],
+["多色餅 / Tashokumochi","@TashokuMochi","https://www.youtube.com/@tashokumochi","メインは作った曲の投稿。毎月4日に新曲を投稿している。",["毎月4日投稿"],null,""],
+["灰色ねむり","@hp_0_nemui","https://www.youtube.com/@hp_0_nemui","",[],null,""],
+["すこっぷ","@scopscop35","https://www.youtube.com/@scopscop35","VOCALOID楽曲を発表している。",["VOCALOID"],null,""],
+["Shu","@ShuMusic","https://www.youtube.com/@shumusic","エレクトロ×キャッチー×リアルな音楽。東京生まれの音楽プロデューサー/DJ。EDM中心のトラック制作から、2021年8月にボカロPとしても活動開始。ボカコレ2022秋ルーキー2位、ボカ学代表。",["EDM","ボカロック","巡音ルカ","初音ミク","鏡音リン","授業参観P"],null,""],
+["メージ","@メージ-mege","https://www.youtube.com/channel/UC9vm--vrvpNVBCRsDPLoUjA","作曲&お絵描き。#ボカロ #DTM #ChaoticPops",["ChaoticPops","DTM","アナログホラー","初音ミク"],null,""],
+["ジョウ","@ジョウ-i9k","https://www.youtube.com/channel/UCXz5km2S8qCY-QxGzwdtFxQ","",[],null,""],
+["廉","@ren_suimin","https://www.youtube.com/@ren_suimin","ボカロP",[],null,""],
+["𓂋𓅱𓈖𓍯","@Runo_fantery","https://www.youtube.com/@runo_fantery","",[],null,""],
+["うつのき","@utunoki","https://www.youtube.com/@utunoki","",[],null,""],
+["ろーある","@Loar","https://www.youtube.com/@loar","ボカロP始めました。",[],null,""],
+["appy","@appy_7","https://www.youtube.com/@appy_7","音楽、おひとりさま。#Vocaloid_HIPHOP",["ボカロヒップホップ"],null,""],
+["ぬろあー","@2u6oA","https://www.youtube.com/@2u6oa","過去動画は再生リストから見れます。",[],null,""],
+["ik1ru","@ik1ru.s","https://www.youtube.com/@ik1ru.s","ただ音楽をやってる人間です",[],null,""],
+["はねるさかな","@hanerusakana","https://www.youtube.com/@hanerusakana","音楽をつくります。",[],null,""],
+["にほしか","@niho_sika","https://www.youtube.com/@niho_sika","🎧🎵",[],null,""],
+["rinri","@rnr_0e","https://www.youtube.com/@rnr_0e","music / rinri",[],null,""],
+["クラツ / Kuratu","@kuratu3641","https://www.youtube.com/@kuratu3641","歌と絵をつくっている。",["歌","イラスト"],null,""],
+["かんてわいく","@kanteac_xxx","https://www.youtube.com/@kanteac_xxx","クラップ音が好きです",["クラップ音"],null,""],
+["くりたにか","@kritannica","https://www.youtube.com/@kritannica","",["琴葉茨・葵","春日部つむぎ","VOICEROID","A.I.VOICE","VOICEVOX","VOCALOID"],null,""],
+["ラズロ / Lazlo","@Lazlo_34","https://www.youtube.com/@lazlo_34","ラズロといいます(LazloでもラズロでもOK)。一部の楽曲ではピアプロからイラストを借りている。",[],null,""],
+["EvillBearP","@EvillBearP","https://www.youtube.com/@evillbearp","ボカロP兼低音系歌い手。最近DTMを始めた。プロセカの創作譜面も作っている。MVを作ってくれる人を募集中。",["低音系歌い手","DTM","プロセカ"],null,""],
+["虚血メト","@kyoketsumeto","https://www.youtube.com/@kyoketsumeto","",["VOCALOID"],null,""],
+["爪楊枝地獄","@爪楊枝地獄","https://www.youtube.com/channel/UCLqfzs64vxMPAa9d4xx9yoQ","音楽を作ります",["カリカヌル女子子","ボカロ"],null,""],
+["kyiku","@ky1ku0903","https://www.youtube.com/@ky1ku0903","音楽",[],null,""],
+["ユウヒ / YUUHI","@Yuuhi-m2c","https://www.youtube.com/@yuuhi-m2c","ユウヒです。音楽を作ります！",[],null,""],
+["卯花ロク / Uka Roku","@ukaroku","https://www.youtube.com/@ukaroku","",[],null,""],
+["橘レイ / tachibana_rei","@tachibana_rei","https://www.youtube.com/@tachibana_rei","創作",[],null,""],
+["AYMR","@AYMR5150","https://www.youtube.com/@aymr5150","",[],null,""],
+["A_II","@a_ii1463","https://www.youtube.com/@a_ii1463","",[],null,""],
+["まれん","@ik_maren","https://www.youtube.com/@ik_maren","アート、いろいろやるよ〜",["初音ミク","可不","ピアノ","オリジナル曲"],null,""],
+["クワガタP / kuwagataP","@kuwagataP","https://www.youtube.com/@kuwagatap","オフィシャルチャンネル。",["初音ミク","重音テト","巡音ルカ","Synthesizer V"],null,""],
+["ukaihi","@ukaihi","https://www.youtube.com/@ukaihi","",[],null,""],
+["りきあ / Lichia","@Lichia-official","https://www.youtube.com/@lichia-official","冷たい音楽が好きで作っている。\n2025年11月21日から活動。",["初音ミク","Piano Rock","オリジナル曲"],null,""],
+["シグレコード","@SHIGURECODE","https://www.youtube.com/@shigurecode","ボカロP、サウンドクリエイター",["ボカロック","DTM","MV"],null,""],
+["かびょう。","@かびょう","https://www.youtube.com/channel/UCAhFlc5i5OVPoGkE6RqGYxQ","ボカロ曲(広義)を作っていきます",["VOCALOID"],null,""],
+["未確認作曲体","@未確認作曲体","https://www.youtube.com/channel/UChqUnIuN7D5wW8XOOdj-eVw","",[],null,""],
+["サダコルカ","@sadakorka","https://www.youtube.com/@sadakorka","音楽。ENG/JPN OK。クレジット明記のカバーやリミックスなどの二次創作はOK。",[],null,""],
+["ユギカ","@yugica","https://www.youtube.com/@yugica","ダークな曲が好き。VOCALOIDで曲を作ります。",["ダーク","鳴花ミコト","ラブソング"],null,""],
+["ムオンリンネ","@ムオンリンネ","https://www.youtube.com/channel/UCaDQKfAd86vTQ7Mb7P8m7UQ","色んな曲を作っていきたい。",["初音ミク","MEIKO","巡音ルカ","裏命","ゲキヤク"],null,""],
+["羽生まゐご / Maigo Hanyuu","@maigo_hanyuu","https://www.youtube.com/@maigo_hanyuu","Maigo Hanyuu official channel",[],null,""],
+["ネコノネゴト","@nekon1goto","https://www.youtube.com/@nekon1goto","MoffとBistenによる楽曲制作ユニット。",["ユニット"],null,""],
+["アル","@al_vocaloP","https://www.youtube.com/@al_vocalop","頑張って歌を作っている。",[],null,""],
+["Adeliae","@Adeliae","https://www.youtube.com/@adeliae","誰も聞いたことのない曲をつくります🐧",["初音ミク","可不","重音テト","歌愛ユキ","プロセカ"],null,""],
+["怪怪HEX","@怪怪HEX","https://www.youtube.com/channel/UCUN-MH7NltF7ug_pW_WuV6g","平目 季祥とまぼろし電波によるホラー音楽制作ユニット。",["ホラー","ユニット"],null,""],
+["SALVA.","@agepasomaso","https://www.youtube.com/@agepasomaso","自作曲を投稿している。ほとんどの曲はVOCALOIDが歌っている。投稿頻度は不定期。",["VOCALOID"],null,""],
+["&23 / Tsumi","@_23_tsumi_","https://www.youtube.com/@_23_tsumi_","ツミです。作曲します。",["ボカロ","オリジナル曲"],null,""],
+["T0S","@T0S666","https://www.youtube.com/@t0s666","T0S(ティーゼロエス)と書いてトス。作曲、歌、ギターをしている。",["重音テト","エレクトロスウィング","ダブステップ","メタル"],null,""],
+["Viviα","@Vivi-xi4jk","https://www.youtube.com/@vivi-xi4jk","びびあです。",[],null,""],
+["子羊 / straysheep","@straysheep","https://www.youtube.com/@straysheep","よろしくお願いいたします。",["VOCALOID","ニコニコ"],null,""],
+["Fuyuuu","@fuyuuu_xxx","https://www.youtube.com/@fuyuuu_xxx","",["VOCALOID","初音ミク","星界"],null,""],
+["SLAVE.V-V-R","@SLAVE.V-V-R","https://www.youtube.com/@slave.v-v-r","代表作:『んっあっあっ。』『私の恋はヘルファイア』『LaVI-Bavellabion』(魔法少女ノ魔女裁判 主題歌)",["VOCALOID"],null,""],
+["中山翔吾 / 七紙","@SevenByFourStudio","https://www.youtube.com/@sevenbyfourstudio","七紙(しちし)",[],null,""],
+["原口沙輔","@sasuke_haraguchi","https://www.youtube.com/@sasuke_haraguchi","",[],null,""],
+["Umicha","@umibeno_chaya","https://www.youtube.com/@umibeno_chaya","琴葉姉妹(琴葉茜・葵)で作曲。MV制作や楽譜づくりもしている。",["琴葉姉妹","VOICEROID","VOCALOID","MV"],null,""],
+["にくらむ。","@29RAMRAM","https://www.youtube.com/@29ramram","曲やMV、アニメーション動画を投稿している。",["MV","アニメーション"],null,""],
+["pupa","@pupa-r4j","https://www.youtube.com/@pupa-r4j","",[],null,""]
 ];
 
 var PER=100,P=1,L=document.getElementById('list'),Q=document.getElementById('q'),S=document.getElementById('sort'),C=document.getElementById('count'),G=document.getElementById('pager');
-var ADMIN_BOX=document.getElementById('adminBox'), KEY_IN=document.getElementById('apikey'), FETCH_BTN=document.getElementById('fetchBtn'), EXPORT_BTN=document.getElementById('exportBtn'), STATUS=document.getElementById('apiStatus');
+var ADMIN_BOX=document.getElementById('adminBox'),KEY_IN=document.getElementById('apiKey'),FETCH_BTN=document.getElementById('fetchBtn'),EXPORT_BTN=document.getElementById('exportBtn'),STATUS=document.getElementById('apiStatus');
 
-// URLに ?admin が付いている場合のみ管理パネルを表示する
-var isAdmin = location.search.indexOf('admin') !== -1;
-if(isAdmin){
+// URLに ?admin が含まれる場合のみ管理人パネルを表示
+if(location.search.indexOf('admin') >= 0){
   ADMIN_BOX.classList.add('show');
-  try {
-    var savedKey = localStorage.getItem('yt_api_key');
-    if(savedKey) KEY_IN.value = savedKey;
-  } catch(e){}
 }
 
-// すでに登録者数データが入っていれば保存ボタンを有効化
-if(D.some(function(d){ return d[5] !== null; })){
+// 管理人端末のブラウザに保存されたAPIキーがあれば復元
+try {
+  var savedKey = localStorage.getItem('yt_api_key');
+  if(savedKey) KEY_IN.value = savedKey;
+} catch(e){}
+
+// すでに登録者数またはアイコンデータが入っていれば保存ボタンを有効化
+if(D.some(function(d){ return d[5] !== null || d[6]; })){
   EXPORT_BTN.disabled = false;
 }
 
-// YouTube Data API v3 で全チャンネルの登録者数を取得する処理（管理人用）
+// YouTube Data API v3 で全チャンネルの登録者数とアイコンを同時取得する処理（管理人用）
 async function fetchAllSubscribers(){
   var apiKey = KEY_IN.value.trim();
   if(!apiKey){
@@ -236,46 +245,55 @@ async function fetchAllSubscribers(){
 
   var successCount = 0;
 
+  // APIレスポンスから登録者数とアイコンURLを抽出して配列に格納するヘルパー
+  function applyItemData(row, item){
+    if(item.statistics){
+      row[5] = item.statistics.hiddenSubscriberCount ? -1 : Number(item.statistics.subscriberCount);
+    }
+    if(item.snippet && item.snippet.thumbnails){
+      var th = item.snippet.thumbnails;
+      row[6] = (th.medium && th.medium.url) || (th.default && th.default.url) || '';
+    }
+  }
+
   try {
-    // 1. チャンネルID指定のものは50件ずつまとめて一括取得
+    // 1. チャンネルID指定のものは50件ずつまとめて一括取得 (statistics + snippet)
     for(var i = 0; i < idItems.length; i += 50){
       var chunk = idItems.slice(i, i + 50);
       var ids = chunk.map(function(x){ return x.id; }).join(',');
       STATUS.textContent = 'チャンネルIDから取得中... (' + Math.min(i + 50, idItems.length) + '/' + idItems.length + ')';
-      var res = await fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&id=' + encodeURIComponent(ids) + '&key=' + encodeURIComponent(apiKey));
+      var res = await fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics,snippet&id=' + encodeURIComponent(ids) + '&key=' + encodeURIComponent(apiKey));
       var json = await res.json();
       if(json.error) throw new Error(json.error.message);
       var map = {};
       (json.items || []).forEach(function(item){
-        map[item.id] = item.statistics;
+        map[item.id] = item;
       });
       chunk.forEach(function(x){
-        var st = map[x.id];
-        if(st){
-          x.d[5] = st.hiddenSubscriberCount ? -1 : Number(st.subscriberCount);
+        if(map[x.id]){
+          applyItemData(x.d, map[x.id]);
           successCount++;
         }
       });
     }
 
-    // 2. @ハンドル指定のものは forHandle パラメータで並列取得
+    // 2. @ハンドル指定のものは forHandle パラメータで並列取得 (statistics + snippet)
     var batchSize = 10;
     for(var j = 0; j < handleItems.length; j += batchSize){
       var batch = handleItems.slice(j, j + batchSize);
       STATUS.textContent = 'ハンドル名から取得中... (' + Math.min(j + batchSize, handleItems.length) + '/' + handleItems.length + ')';
       await Promise.all(batch.map(async function(x){
-        var res = await fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=' + encodeURIComponent(x.handle) + '&key=' + encodeURIComponent(apiKey));
+        var res = await fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics,snippet&forHandle=' + encodeURIComponent(x.handle) + '&key=' + encodeURIComponent(apiKey));
         var json = await res.json();
         if(json.error) throw new Error(json.error.message);
         if(json.items && json.items.length > 0){
-          var st = json.items[0].statistics;
-          x.d[5] = st.hiddenSubscriberCount ? -1 : Number(st.subscriberCount);
+          applyItemData(x.d, json.items[0]);
           successCount++;
         }
       }));
     }
 
-    STATUS.textContent = '✅ 完了！ ' + successCount + '件の最新登録者数を取得しました。「2. 公開用HTMLを保存」を押してください。';
+    STATUS.textContent = '✅ 完了！ ' + successCount + '件の登録者数とアイコンを取得しました。「2. 公開用HTMLを保存」を押してください。';
     EXPORT_BTN.disabled = false;
   } catch(err){
     STATUS.textContent = '❌ エラー: ' + (err.message || '通信エラー');
@@ -285,38 +303,37 @@ async function fetchAllSubscribers(){
   }
 }
 
-// 最新の登録者数データを埋め込んだ公開用HTMLファイルをダウンロードする処理
-function exportUpdatedHtml(){
-  var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-  // 現在のDOM状態（リスト描画済み・adminパネル表示状態など）をリセットし、配列Dだけを最新データに置換する
+// 最新の登録者数・アイコンデータを埋め込んだ公開用HTMLファイルをダウンロードする処理
+function exportPublicHtml(){
+  // 現在のHTMLソースを取得し、var D=[...]; の部分だけを最新データに置換（APIキーは一切含まれない）
+  var rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  // adminBoxに付いているshowクラスをリセットして公開状態にする
+  rawHtml = rawHtml.replace('class="admin-box show"', 'class="admin-box"');
   var serializedD = 'var D=[\n' + D.map(function(row){ return JSON.stringify(row); }).join(',\n') + '\n];';
-  html = html.replace(/var D=\[[\s\S]*?\n\];/, serializedD);
-  // 描画済みのリストとページャーの中身を空に戻す（初期表示スクリプトが綺麗に再描画するため）
-  html = html.replace(/<div class="admin-box show"/, '<div class="admin-box"');
-  html = html.replace(/<main id="list">[\s\S]*?<\/main>/, '<main id="list"></main>');
-  html = html.replace(/<div id="pager">[\s\S]*?<\/div>/, '<div id="pager"></div>');
+  var updatedHtml = rawHtml.replace(/var D=\[[\s\S]*?\n\];/, serializedD);
 
-  var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  var blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'vocaloid-p-zukan.html';
+  document.body.appendChild(a);
   a.click();
+  document.body.removeChild(a);
   URL.revokeObjectURL(a.href);
-  STATUS.textContent = '📦 公開用HTMLをダウンロードしました！このファイルをそのまま公開してください（APIキーは含まれません）。';
+  STATUS.textContent = '📥 公開用HTML（vocaloid-p-zukan.html）をダウンロードしました！そのままサーバー等にアップロードできます。';
 }
 
 FETCH_BTN.addEventListener('click', fetchAllSubscribers);
-EXPORT_BTN.addEventListener('click', exportUpdatedHtml);
+EXPORT_BTN.addEventListener('click', exportPublicHtml);
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-// 登録者数のフォーマット関数 (-1は非公開扱い)
+// 登録者数を日本語の見やすい表記に変換
 function fmtSubs(n){
-  if(n === -1) return '非公開';
-  if(n == null || isNaN(n)) return '未取得';
+  if(n < 0) return '非公開';
   if(n >= 10000){
-    var man = Math.floor(n / 100) / 100;
-    return man + '万人';
+    var man = Math.floor(n / 1000) / 10;
+    return man.toLocaleString() + '万人';
   }
   return n.toLocaleString() + '人';
 }
@@ -325,40 +342,43 @@ function card(d,i){
   var subHtml = d[5] != null 
     ? '<div class="subs"><span>登録者</span> ' + fmtSubs(d[5]) + '</div>' 
     : '';
+  var initial = esc((d[0] || '?').charAt(0));
+  var avatarHtml = d[6]
+    ? '<img class="avatar" src="' + esc(d[6]) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=avatar-fallback>' + initial + '</div>\'">'
+    : '<div class="avatar-fallback">' + initial + '</div>';
   return '<div class="card">'
     + '<div class="card-top"><div class="no">No.'+String(i+1).padStart(3,'0')+'</div>' + subHtml + '</div>'
-    + '<div class="name">'+esc(d[0])+'</div>'
-    + '<div class="handle">'+esc(d[1])+'</div>'
+    + '<div class="profile">'
+      + avatarHtml
+      + '<div class="profile-info">'
+        + '<div class="name">'+esc(d[0])+'</div>'
+        + '<div class="handle">'+esc(d[1])+'</div>'
+      + '</div>'
+    + '</div>'
     + (d[3]?'<div class="desc">'+esc(d[3])+'</div>':'')
-    + (d[4].length?'<div class="tags">'+d[4].map(function(x){return'<b>'+esc(x)+'</b>'}).join('')+'</div>':'')
     + '<a class="go" href="'+d[2]+'" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a>'
     + '</div>';
 }
 
 function nums(n){var o=[],s={};[1,2,P-1,P,P+1,n-1,n].forEach(function(x){if(x>=1&&x<=n)s[x]=1});var k=Object.keys(s).map(Number).sort(function(a,b){return a-b});k.forEach(function(x,j){if(j&&x-k[j-1]>1)o.push(0);o.push(x)});return o}
-
 function pager(n){if(n<2){G.innerHTML='';return}var h='';if(P>1)h+='<button class="pg" data-p="'+(P-1)+'">‹</button>';nums(n).forEach(function(x){h+=x?'<button class="pg'+(x==P?' on':'')+'" data-p="'+x+'">'+x+'</button>':'<span class="dots">···</span>'});if(P<n)h+='<button class="pg" data-p="'+(P+1)+'">›</button>';G.innerHTML=h}
 
 function draw(){
-  var k=Q.value.trim().toLowerCase(), a=[];
+  var k=Q.value.trim().toLowerCase(),a=[];
   D.forEach(function(d,i){
     var t=(d[0]+d[1]+d[3]+d[4].join(' ')).toLowerCase();
-    if(!k||t.indexOf(k)>=0) a.push(i);
+    if(!k||t.indexOf(k)>=0)a.push(i);
   });
 
-  // 並び替え処理（未取得や非公開は後ろに配置）
   var mode = S.value;
-  if(mode === 'sub_desc'){
-    a.sort(function(i,j){
-      var va = (D[i][5] != null && D[i][5] >= 0) ? D[i][5] : -1;
-      var vb = (D[j][5] != null && D[j][5] >= 0) ? D[j][5] : -1;
-      return vb - va || i - j;
-    });
-  } else if(mode === 'sub_asc'){
-    a.sort(function(i,j){
-      var va = (D[i][5] != null && D[i][5] >= 0) ? D[i][5] : 999999999;
-      var vb = (D[j][5] != null && D[j][5] >= 0) ? D[j][5] : 999999999;
-      return va - vb || i - j;
+  if(mode !== 'no'){
+    a.sort(function(ia, ib){
+      var sa = (D[ia][5] != null && D[ia][5] >= 0) ? D[ia][5] : -1;
+      var sb = (D[ib][5] != null && D[ib][5] >= 0) ? D[ib][5] : -1;
+      if(sa === -1 && sb === -1) return ia - ib;
+      if(sa === -1) return 1;
+      if(sb === -1) return -1;
+      return mode === 'sub_desc' ? (sb - sa) : (sa - sb);
     });
   }
 
