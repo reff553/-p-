@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,44 +6,9 @@
 <title>ボカロP図鑑</title>
 <meta name="claude:search" content="YouTubeチャンネルのURLから作ったボカロP(ボーカロイドプロデューサー)の図鑑ページ。カード形式で各Pの名前、チャンネルの自己紹介、キーワードを一覧でき、検索で絞り込める。ポケモン図鑑風のコレクション。">
 <style>
-:root{
-  --bg:#f4f6fb;
-  --card:#fff;
-  --ink:#1c2233;
-  --sub:#5d667d;
-  --acc:#2bb3b0;
-  --line:#dde2ee;
-  --tag:#e3f6f5;
-  --tagi:#157a78;
-  --avatar-bg:#e8eef7;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#12151f;
-    --card:#1c2132;
-    --ink:#eef1fa;
-    --sub:#a1a9c0;
-    --acc:#4fd6d2;
-    --line:#2c3350;
-    --tag:#1d3a3b;
-    --tagi:#7fe6e2;
-    --avatar-bg:#252c42;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#12151f;
-  --card:#1c2132;
-  --ink:#eef1fa;
-  --sub:#a1a9c0;
-  --acc:#4fd6d2;
-  --line:#2c3350;
-  --tag:#1d3a3b;
-  --tagi:#7fe6e2;
-  --avatar-bg:#252c42;
-}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2233;--sub:#5d667d;--acc:#2bb3b0;--line:#dde2ee;--tag:#e3f6f5;--tagi:#157a78;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151f;--card:#1c2132;--ink:#eef1fa;--sub:#a1a9c0;--acc:#4fd6d2;--line:#2c3350;--tag:#1d3a3b;--tagi:#7fe6e2}}
+:root[data-theme="dark"]{--bg:#12151f;--card:#1c2132;--ink:#eef1fa;--sub:#a1a9c0;--acc:#4fd6d2;--line:#2c3350;--tag:#1d3a3b;--tagi:#7fe6e2}
 html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.6}
 header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
@@ -53,61 +17,16 @@ h1 span{color:var(--acc)}
 .sub{color:var(--sub);font-size:13px;margin:4px 0 12px}
 input{width:100%;box-sizing:border-box;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 main{max-width:760px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:12px}
-
-/* カードレイアウト */
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:14px 16px;
-  border-left:5px solid var(--acc);
-}
-.card-head{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-
-/* アバター（アイコン）表示用スタイル */
-.avatar-wrap{
-  position:relative;
-  width:54px;
-  height:54px;
-  border-radius:50%;
-  flex-shrink:0;
-  background:var(--avatar-bg);
-  border:2px solid var(--line);
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.avatar-wrap img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.avatar-fallback{
-  font-size:20px;
-  font-weight:700;
-  color:var(--acc);
-  user-select:none;
-}
-
-.meta{
-  min-width:0;
-  flex:1;
-}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-left:5px solid var(--acc)}
 .no{font-size:12px;color:var(--acc);font-weight:700;letter-spacing:.08em}
-.name{font-size:18px;font-weight:700;margin:1px 0;word-break:break-word}
-.handle{font-size:12px;color:var(--sub);word-break:break-all}
-.desc{font-size:14px;margin:10px 0 8px;white-space:pre-line}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.name{font-size:18px;font-weight:700;margin:2px 0}
+.handle{font-size:12px;color:var(--sub)}
+.desc{font-size:14px;margin:8px 0;white-space:pre-line}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .tags b{font-weight:500;font-size:12px;background:var(--tag);color:var(--tagi);padding:2px 9px;border-radius:99px}
-a.go{display:inline-block;margin-top:4px;font-size:13px;color:var(--acc);text-decoration:none;font-weight:700}
-a.go:hover{text-decoration:underline}
+a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;font-weight:700}
 .empty{text-align:center;color:var(--sub);padding:24px}
+.ic{float:right;width:56px;height:56px;border-radius:50%;margin-left:10px;background:var(--tag);color:var(--tagi);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;overflow:hidden;position:relative}.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -118,11 +37,11 @@ a.go:hover{text-decoration:underline}
 </header>
 <main id="list"></main>
 <script>
-// ボカロPデータ配列: [名前, ハンドル, YouTube URL, 自己紹介, タグ配列, アイコン画像URL]
-// アイコン画像URL（6番目の要素）に yt3.ggpht.com などの画像URLを入れると直接表示されます
+// 各行の末尾の "" にアイコン画像のURLを貼り付けてください
+// [名前, ハンドル, チャンネルURL, 説明, [タグ], "アイコン画像URL"]
 var D=[
-["深海オクト / B3F STUDIO","@octp0618","https://www.youtube.com/@octp0618","ボカロを作ってる系のタコです🐙",["タコ"],"https://yt3.ggpht.com/6-xqwzcTjeqZxNY8NyWkIf398OX480gwmX0fM5bcjxAGv_XyEmLJIbqHBdCd2JZdUmEVSN1d=s176-c-k-c0x00ffffff-no-rj-mo"],
-["もちゆ","@mochiY_U","https://www.youtube.com/@mochiy_u","",[],""],
+["深海オクト / B3F STUDIO","@octp0618","https://www.youtube.com/@octp0618","ボカロを作ってる系のタコです🐙",["タコ"],"https://m.youtube.com/@octp0618"],
+["もちゆ","@mochiY_U","https://www.youtube.com/@mochiy_u","",[],"https://m.youtube.com/@mochiY_U"],
 ["暖炉P","@danlo0042","https://www.youtube.com/@danlo0042","鏡音リンレンと一緒にボカロPをしています。",["鏡音リン・レン"],""],
 ["シラサギ タツ","@tatsu-shirasagi","https://www.youtube.com/@tatsu-shirasagi","感情にフォーカスした楽曲をお届け",["初音ミク","ダーク","ゲキヤク","カゼヒキ"],""],
 ["ヒズミ零","@Hizumi_Rei","https://www.youtube.com/@hizumi_rei","詳しくはニコニコ動画を見てください",["スピードコア","リミックス","ダークポップ"],""],
@@ -196,59 +115,34 @@ var D=[
 ["ろーある","@Loar","https://www.youtube.com/@loar","ボカロP始めました。",[],""],
 ["appy","@appy_7","https://www.youtube.com/@appy_7","音楽、おひとりさま。#Vocaloid_HIPHOP",["ボカロヒップホップ"],""],
 ["ぬろあー","@2u6oA","https://www.youtube.com/@2u6oa","過去動画は再生リストから見れます。",[],""],
-["ik1ru","@ik1ru.s","https://www.youtube.com/@ik1ru.s","ただ音楽をやってる人間です",[],""]
+["ik1ru","@ik1ru.s","https://www.youtube.com/@ik1ru.s","ただ音楽をやってる人間です",[],""],
+["はねるさかな","@hanerusakana","https://www.youtube.com/@hanerusakana","音楽をつくります。",[],""],
+["にほしか","@niho_sika","https://www.youtube.com/@niho_sika","🎧🎵",[],""],
+["rinri","@rnr_0e","https://www.youtube.com/@rnr_0e","music / rinri",[],""],
+["クラツ / Kuratu","@kuratu3641","https://www.youtube.com/@kuratu3641","歌と絵をつくっている。",["歌","イラスト"],""],
+["かんてわいく","@kanteac_xxx","https://www.youtube.com/@kanteac_xxx","クラップ音が好きです",["クラップ音"],""],
+["くりたにか","@kritannica","https://www.youtube.com/@kritannica","",["琴葉茨・葵","春日部つむぎ","VOICEROID","A.I.VOICE","VOICEVOX","VOCALOID"],""],
+["ラズロ / Lazlo","@Lazlo_34","https://www.youtube.com/@lazlo_34","ラズロといいます(LazloでもラズロでもOK)。一部の楽曲ではピアプロからイラストを借りている。",[],""],
+["EvillBearP","@EvillBearP","https://www.youtube.com/@evillbearp","ボカロP兼低音系歌い手。最近DTMを始めた。プロセカの創作譜面も作っている。MVを作ってくれる人を募集中。",["低音系歌い手","DTM","プロセカ"],""],
+["虚血メト","@kyoketsumeto","https://www.youtube.com/@kyoketsumeto","",["VOCALOID"],""],
+["爪楊枝地獄","@爪楊枝地獄","https://www.youtube.com/channel/UCLqfzs64vxMPAa9d4xx9yoQ","音楽を作ります",["カリカヌル女子子","ボカロ"],""],
+["kyiku","@ky1ku0903","https://www.youtube.com/@ky1ku0903","音楽",[],""],
+["ユウヒ / YUUHI","@Yuuhi-m2c","https://www.youtube.com/@yuuhi-m2c","ユウヒです。音楽を作ります！",[],""],
+["卯花ロク / Uka Roku","@ukaroku","https://www.youtube.com/@ukaroku","",[],""]
 ];
-https://youtube.com/channel/UCmAutZSvFH5mkR9OoPtpOmQ?si=If8gPr5lcZy3ysS2
-
-var L=document.getElementById('list'),
-    Q=document.getElementById('q'),
-    C=document.getElementById('count');
-
-// HTMLエスケープ関数
-function esc(s){
-  return String(s).replace(/[&<>"]/g,function(c){
-    return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
-  });
-}
-
-// 一覧の描画処理
+var L=document.getElementById('list'),Q=document.getElementById('q'),C=document.getElementById('count');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function draw(){
-  var k=Q.value.trim().toLowerCase(),h='',n=0;
-  D.forEach(function(d,i){
-    var t=(d[0]+d[1]+d[3]+d[4].join(' ')).toLowerCase();
-    if(k&&t.indexOf(k)<0)return;
-    n++;
-
-    var avatarUrl = d[5] || '';
-    var initial = Array.from(d[0])[0] || '?';
-
-    // 画像URLが設定されていれば直接表示、未設定または読み込みエラー時は頭文字を表示
-    var avatarHtml = avatarUrl
-      ? '<img src="' + esc(avatarUrl) + '" alt="' + esc(d[0]) + '" loading="lazy" referrerpolicy="no-referrer" '
-        + 'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';">'
-        + '<span class="avatar-fallback" style="display:none;">' + esc(initial) + '</span>'
-      : '<span class="avatar-fallback">' + esc(initial) + '</span>';
-
-    h += '<div class="card">'
-       +   '<div class="card-head">'
-       +     '<div class="avatar-wrap">' + avatarHtml + '</div>'
-       +     '<div class="meta">'
-       +       '<div class="no">No.' + String(i+1).padStart(3,'0') + '</div>'
-       +       '<div class="name">' + esc(d[0]) + '</div>'
-       +       '<div class="handle">' + esc(d[1]) + '</div>'
-       +     '</div>'
-       +   '</div>'
-       +   (d[3] ? '<div class="desc">' + esc(d[3]) + '</div>' : '')
-       +   (d[4].length ? '<div class="tags">' + d[4].map(function(x){return '<b>' + esc(x) + '</b>'}).join('') + '</div>' : '')
-       +   '<a class="go" href="' + esc(d[2]) + '" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a>'
-       + '</div>';
-  });
-  L.innerHTML=h||'<div class="empty">見つかりませんでした</div>';
-  C.textContent='登録 '+D.length+'人'+(k?' / 該当 '+n+'人':'');
+var k=Q.value.trim().toLowerCase(),h='',n=0;
+D.forEach(function(d,i){
+var t=(d[0]+d[1]+d[3]+d[4].join(' ')).toLowerCase();
+if(k&&t.indexOf(k)<0)return;n++;
+h+='<div class="card"><div class="ic">'+esc(d[0].charAt(0))+(d[5]?'<img src="'+esc(d[5])+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="no">No.'+String(i+1).padStart(3,'0')+'</div><div class="name">'+esc(d[0])+'</div><div class="handle">'+esc(d[1])+'</div>'+(d[3]?'<div class="desc">'+esc(d[3])+'</div>':'')+(d[4].length?'<div class="tags">'+d[4].map(function(x){return'<b>'+esc(x)+'</b>'}).join('')+'</div>':'')+'<a class="go" href="'+d[2]+'" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div>';
+});
+L.innerHTML=h||'<div class="empty">見つかりませんでした</div>';
+C.textContent='登録 '+D.length+'人'+(k?' / 該当 '+n+'人':'');
 }
-
-Q.addEventListener('input',draw);
-draw();
+Q.addEventListener('input',draw);draw();
 </script>
 </body>
 </html>
