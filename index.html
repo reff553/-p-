@@ -42,11 +42,15 @@ a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;f
 .admin-box{display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--card);border:2px dashed var(--acc);gap:8px;flex-wrap:wrap;align-items:center}
 .admin-box.show{display:flex}
 .admin-title{width:100%;font-size:13px;font-weight:700;color:var(--acc);margin:0 0 2px}
+.admin-label{width:100%;font-size:12px;font-weight:700;color:var(--ink);margin:4px 0 0}
 .admin-box input{width:100%;box-sizing:border-box;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-family:monospace}
 .admin-box button{padding:9px 14px;border-radius:8px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .admin-box button.sec{background:#e8337f}
 .admin-box button.copy{background:#4f6df5}
 .admin-box button:disabled{opacity:.45;cursor:not-allowed}
+.admin-divider{width:100%;height:1px;background:var(--line);margin:4px 0}
+.add-row{display:flex;width:100%;gap:8px}
+.add-row input{flex:1;min-width:0}
 .api-status{width:100%;font-size:12px;color:var(--sub);margin:2px 0 0;line-height:1.5}
 </style>
 </head>
@@ -65,11 +69,18 @@ a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;f
   <!-- 管理人用パネル（URL末尾に ?admin を付けた時だけ表示されます） -->
   <div class="admin-box" id="adminBox">
     <p class="admin-title">🔧 管理人モード（一般の閲覧者には表示されません）</p>
-    <input id="apiKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIzaSy... で始まる YouTube Data API v3 キー">
-    <button id="fetchBtn" type="button">1. 登録者数・アイコンを最新化</button>
+    <label class="admin-label" for="apiKey">① GoogleのAPIキー（初回のみ入力・AIzaSy...）</label>
+    <input id="apiKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIzaSy... で始まるAPIキーを貼り付け">
+    <label class="admin-label" for="newUrl">② 新しく追加したいYouTubeチャンネルURL</label>
+    <div class="add-row">
+      <input id="newUrl" type="url" autocomplete="off" placeholder="https://www.youtube.com/@...">
+      <button id="addBtn" type="button">＋ 追加</button>
+    </div>
+    <div class="admin-divider"></div>
+    <button id="fetchBtn" type="button">1. 全員の登録者数・アイコンを最新化</button>
     <button id="exportBtn" class="sec" type="button" disabled>2. HTMLをダウンロード</button>
     <button id="copyBtn" class="copy" type="button" disabled>HTMLコードをコピー</button>
-    <p class="api-status" id="apiStatus">取得完了後に「HTMLコードをコピー」または「HTMLをダウンロード」を押して、GitHubのindex.htmlに上書きしてください。</p>
+    <p class="api-status" id="apiStatus">取得・追加の完了後に「HTMLコードをコピー」または「HTMLをダウンロード」を押して、GitHubのindex.htmlに上書きしてください。</p>
   </div>
 </header>
 <main id="list"></main>
@@ -200,7 +211,7 @@ var D=[
 ];
 
 var PER=100,P=1,L=document.getElementById('list'),Q=document.getElementById('q'),S=document.getElementById('sort'),C=document.getElementById('count'),G=document.getElementById('pager');
-var ADMIN_BOX=document.getElementById('adminBox'),KEY_IN=document.getElementById('apiKey'),FETCH_BTN=document.getElementById('fetchBtn'),EXPORT_BTN=document.getElementById('exportBtn'),COPY_BTN=document.getElementById('copyBtn'),STATUS=document.getElementById('apiStatus');
+var ADMIN_BOX=document.getElementById('adminBox'),KEY_IN=document.getElementById('apiKey'),NEW_URL=document.getElementById('newUrl'),ADD_BTN=document.getElementById('addBtn'),FETCH_BTN=document.getElementById('fetchBtn'),EXPORT_BTN=document.getElementById('exportBtn'),COPY_BTN=document.getElementById('copyBtn'),STATUS=document.getElementById('apiStatus');
 
 // URLに ?admin が含まれる場合のみ管理人パネルを表示
 if(location.search.indexOf('admin') >= 0){
@@ -223,20 +234,100 @@ if(D.some(function(d){ return d[5] !== null || d[6]; })){
   enableExportButtons();
 }
 
-// YouTube Data API v3 で全チャンネルの登録者数とアイコンを同時取得する処理（管理人用）
-async function fetchAllSubscribers(){
-  // コピペ時に混入しやすい空白・改行・引用符を除去
+// APIキーの検証と取得ヘルパー
+function getValidApiKey(){
   var apiKey = KEY_IN.value.replace(/[\s"'`]/g, '');
   KEY_IN.value = apiKey;
   if(!apiKey){
     STATUS.textContent = '⚠️ APIキーを入力してください。';
-    return;
+    return null;
   }
   if(apiKey.indexOf('AIza') !== 0){
     STATUS.textContent = '⚠️ APIキーの形式が正しくないようです（通常は "AIzaSy..." で始まる39文字の文字列です）。';
-    return;
+    return null;
   }
   try { localStorage.setItem('yt_api_key', apiKey); } catch(e){}
+  return apiKey;
+}
+
+// URLを貼るだけで新しいボカロPを図鑑へ自動追加する処理（管理人用）
+async function addNewChannel(){
+  var apiKey = getValidApiKey();
+  if(!apiKey) return;
+
+  var rawUrl = NEW_URL.value.trim();
+  if(!rawUrl){
+    STATUS.textContent = '⚠️ 追加するYouTubeチャンネルのURLを入力してください。';
+    return;
+  }
+
+  var mId = rawUrl.match(/\/channel\/(UC[a-zA-Z0-9_-]+)/);
+  var mHandle = rawUrl.match(/\/(@[^/?#]+)/);
+  if(!mId && !mHandle){
+    STATUS.textContent = '⚠️ チャンネルURLの形式が認識できません（/@ハンドル名 または /channel/UC... のURLを貼ってください）。';
+    return;
+  }
+
+  ADD_BTN.disabled = true;
+  STATUS.textContent = 'チャンネル情報を取得中...';
+
+  try {
+    var endpoint = mId
+      ? 'https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=' + encodeURIComponent(mId[1])
+      : 'https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle=' + encodeURIComponent(decodeURIComponent(mHandle[1]));
+
+    var res = await fetch(endpoint + '&key=' + encodeURIComponent(apiKey));
+    var json = await res.json();
+    if(json.error) throw new Error(json.error.message);
+    if(!json.items || json.items.length === 0){
+      throw new Error('チャンネルが見つかりませんでした。URLをご確認ください。');
+    }
+
+    var item = json.items[0];
+    var sn = item.snippet || {};
+    var st = item.statistics || {};
+    var title = sn.title || '名称不明';
+    var customUrl = sn.customUrl ? (sn.customUrl.charAt(0) === '@' ? sn.customUrl : '@' + sn.customUrl) : ('@' + title);
+    var canonicalUrl = sn.customUrl
+      ? 'https://www.youtube.com/' + customUrl.toLowerCase()
+      : 'https://www.youtube.com/channel/' + item.id;
+
+    // 重複チェック（同じチャンネルIDまたは同じURLが既に登録されていないか確認）
+    var exists = D.some(function(row){
+      return row[2].toLowerCase() === canonicalUrl.toLowerCase() || row[2].indexOf(item.id) >= 0;
+    });
+    if(exists){
+      STATUS.textContent = '⚠️ 「' + title + '」はすでに図鑑に登録されています。';
+      ADD_BTN.disabled = false;
+      return;
+    }
+
+    var subs = st.hiddenSubscriberCount ? -1 : Number(st.subscriberCount);
+    var th = sn.thumbnails || {};
+    var avatar = (th.medium && th.medium.url) || (th.default && th.default.url) || '';
+    var desc = (sn.description || '').trim();
+
+    // 配列 D の末尾に新規追加
+    D.push([title, customUrl, canonicalUrl, desc, [], subs, avatar]);
+
+    NEW_URL.value = '';
+    Q.value = '';
+    S.value = 'no';
+    P = Math.ceil(D.length / PER);
+    draw();
+    enableExportButtons();
+    STATUS.textContent = '✅ No.' + String(D.length).padStart(3, '0') + ' に「' + title + '」を追加しました！反映するには「HTMLコードをコピー」または「HTMLをダウンロード」を押して保存してください。';
+  } catch(err){
+    STATUS.textContent = '❌ エラー: ' + (err.message || '通信エラー');
+  } finally {
+    ADD_BTN.disabled = false;
+  }
+}
+
+// YouTube Data API v3 で全チャンネルの登録者数とアイコンを同時取得する処理（管理人用）
+async function fetchAllSubscribers(){
+  var apiKey = getValidApiKey();
+  if(!apiKey) return;
 
   FETCH_BTN.disabled = true;
 
@@ -350,6 +441,7 @@ async function copyPublicHtml(){
 }
 
 FETCH_BTN.addEventListener('click', fetchAllSubscribers);
+ADD_BTN.addEventListener('click', addNewChannel);
 EXPORT_BTN.addEventListener('click', exportPublicHtml);
 COPY_BTN.addEventListener('click', copyPublicHtml);
 
