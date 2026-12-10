@@ -66,6 +66,22 @@ a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;f
 .add-row{display:flex;width:100%;gap:8px}
 .add-row input{flex:1;min-width:0}
 .api-status{width:100%;font-size:12px;color:var(--sub);margin:2px 0 0;line-height:1.5}
+
+/* 今日の新曲コーナー */
+.ns{max-width:760px;margin:0 auto;padding:4px 16px 8px}
+.ns h2{font-size:18px;margin:8px 0 2px}
+.ns h2 span{color:#e8337f}
+.ns-meta{font-size:11px;color:var(--sub);margin:0 0 8px}
+.ns-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.ns-card{flex:0 0 220px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
+.ns-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--sub-bg)}
+.ns-body{padding:8px 10px 10px}
+.ns-title{font-size:13px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.ns-ch{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--sub)}
+.ns-ch img{width:20px;height:20px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--sub-bg)}
+.ns-ch b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.ns-ch i{font-style:normal;flex-shrink:0}
+.ns-empty{font-size:13px;color:var(--sub);padding:8px 0}
 </style>
 </head>
 <body>
@@ -93,12 +109,14 @@ a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;f
       <button id="addBtn" type="button">＋ 追加</button>
     </div>
     <div class="admin-divider"></div>
+    <button id="newsBtn" type="button">★ 今日の新曲を更新</button>
     <button id="fetchBtn" type="button">1. 全員の登録者数・アイコンを最新化</button>
     <button id="exportBtn" class="sec" type="button">2. HTMLをダウンロード</button>
     <button id="copyBtn" class="copy" type="button">HTMLコードをコピー</button>
     <p class="api-status" id="apiStatus">APIキーを入れて、YouTubeチャンネルURLを貼り付けると、アイコン・登録者数ごと自動で追加されます。追加後は「HTMLコードをコピー」で保存してください。</p>
   </div>
 </header>
+<section id="newSongs" class="ns" style="display:none"></section>
 <main id="list"><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.001</div></div><div class="subs"><span>登録者</span> 1,190人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/6-xqwzcTjeqZxNY8NyWkIf398OX480gwmX0fM5bcjxAGv_XyEmLJIbqHBdCd2JZdUmEVSN1d=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;深&lt;/div&gt;'"><div class="profile-info"><div class="name">深海オクト / B3F STUDIO</div><div class="handle">@octp0618</div></div></div><div class="desc-wrap"><div class="desc">ボカロを作ってる系のタコです🐙</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@octp0618" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.002</div></div><div class="subs"><span>登録者</span> 1,240人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/bnchQyYMZGOGBblppH4Tpn-stxb15B5ol7e5jBZBORNYSHtngVYdVPoLaSLKzjRm8sxgnoo7e4I=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;も&lt;/div&gt;'"><div class="profile-info"><div class="name">もちゆ</div><div class="handle">@mochiY_U</div></div></div><a class="go" href="https://www.youtube.com/@mochiy_u" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.003</div></div><div class="subs"><span>登録者</span> 9,040人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/QiNiCYeRVG8xtyWVDc3OKg0HqcD_LzFWWgzy6oGR5oo3OmuypwA0wQjKn3J_98cJ8O5HrQB0kQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;暖&lt;/div&gt;'"><div class="profile-info"><div class="name">暖炉P</div><div class="handle">@danlo0042</div></div></div><div class="desc-wrap"><div class="desc">鏡音リンレンと一緒にボカロPをしています。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@danlo0042" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.004</div></div><div class="subs"><span>登録者</span> 1,290人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/kcb0IsSSTY9jxzFROAYO8CTfensib4_hqU_O0owPFRgxavpkCz1LQ1ujU6-Ex4YBLjN7wcVxON4=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;シ&lt;/div&gt;'"><div class="profile-info"><div class="name">シラサギ タツ</div><div class="handle">@tatsu-shirasagi</div></div></div><div class="desc-wrap"><div class="desc">感情にフォーカスした楽曲をお届け</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@tatsu-shirasagi" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.005</div></div><div class="subs"><span>登録者</span> 1万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/Wal11jvqMad9CrzZ9Sx7VryWiuQ08X7bCmindbOGe-YIjmQAUd0NFw2dVzT5zMSEJ-QFV-lcYYY=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ヒ&lt;/div&gt;'"><div class="profile-info"><div class="name">ヒズミ零</div><div class="handle">@Hizumi_Rei</div></div></div><div class="desc-wrap"><div class="desc">詳しくはニコニコ動画を見てください</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@hizumi_rei" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.006</div></div><div class="subs"><span>登録者</span> 2.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/zjHsg7zFIjQrihMnD67FLmLFN0Q9ybNBLfFaJsLip2U5pmRBzpNGyDFBOSMtKkMOfT_04kaFzw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;A&lt;/div&gt;'"><div class="profile-info"><div class="name">Aliey:S</div><div class="handle">@s_Aliey</div></div></div><div class="desc-wrap"><div class="desc">VOCALOID Producer
 make music / draw illustration / make movie</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@s_aliey" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.007</div></div><div class="subs"><span>登録者</span> 467人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/M7MDJhbrv6kcAVhipC83C-KNrSo4i1f_nRECOhk7O8CpF1aKgjGeOAt4Q1URJ-rwLSYuE7Oo=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;R&lt;/div&gt;'"><div class="profile-info"><div class="name">Ryu</div><div class="handle">@Ryu-jq5tn</div></div></div><div class="desc-wrap"><div class="desc">作曲しています。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@ryu-jq5tn" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.008</div></div><div class="subs"><span>登録者</span> 1.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/iABWV8l4rcqhijOuKLJosdQDGqTU5THFzhejRL3hNjBCSu-Pt65VjXEWokbY6-GlhmjkDKFJig=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;R&lt;/div&gt;'"><div class="profile-info"><div class="name">Roji</div><div class="handle">@Roji64</div></div></div><div class="desc-wrap"><div class="desc">👁️‍🗨️</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@roji64" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.009</div></div><div class="subs"><span>登録者</span> 3.5万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_lm-SNgqOKud1ov-vEN5CPlj-O5kcW_ChK3AOKmnNbFuSw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;S&lt;/div&gt;'"><div class="profile-info"><div class="name">Sumia</div><div class="handle">@Sumia</div></div></div><div class="desc-wrap"><div class="desc">VOCALOID Producer(無所属)
 2002年4月19日生まれ、活動地域は日本。楽曲制作の依頼受付あり。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@sumia" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.010</div></div><div class="subs"><span>登録者</span> 1.8万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/54QPNg0UAuH2c3XGD99_7GqEyOyatpJw6_qwiZn_PKUeXM1OAF0GlxhBP4ZemILRBfI0GJd-7UM=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;冬&lt;/div&gt;'"><div class="profile-info"><div class="name">冬館</div><div class="handle">@冬館</div></div></div><a class="go" href="https://www.youtube.com/channel/UCopmMaej9hFUtYQVnLGyuPg" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.011</div></div><div class="subs"><span>登録者</span> 3.1万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ednietWIIk-p3c0AuMPpsYTp6YfWWtOhxgVfONGkmUglYloaxmcXmh3Jn_vhTFjKiv_VNWJmMQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;S&lt;/div&gt;'"><div class="profile-info"><div class="name">Sohbana</div><div class="handle">@sohbanasick</div></div></div><a class="go" href="https://www.youtube.com/@sohbanasick" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.012</div></div><div class="subs"><span>登録者</span> 42.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_kxbXptF2AV8bSsYsVTe0vqdEnOCmu8PKhUt7fDX0Cmqss=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;w&lt;/div&gt;'"><div class="profile-info"><div class="name">wotaku</div><div class="handle">@wotaku</div></div></div><a class="go" href="https://www.youtube.com/@wotaku" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.013</div></div><div class="subs"><span>登録者</span> 8,170人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/gQj1FA3MJyysxY-C1Ml3e8eLcgTJDk0v_FIEiMyKITUJunB-bdhYajYJPJXMM8vwk4cg5oiM=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;エ&lt;/div&gt;'"><div class="profile-info"><div class="name">エハラミオリ</div><div class="handle">@eharamiori</div></div></div><a class="go" href="https://www.youtube.com/@eharamiori" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.014</div></div><div class="subs"><span>登録者</span> 4,550人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ckajHpugnMV9wE9BC78FA0UsPhi4xoLNXdHiJaH4RFHCnKUZNUDaxVc2jCX8wfOtc_7KYVpheA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ほ&lt;/div&gt;'"><div class="profile-info"><div class="name">ほいっぷ / WhiP</div><div class="handle">@whipwhip23</div></div></div><div class="desc-wrap"><div class="desc">ボカロ曲とか書いてます。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@whipwhip23" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.015</div></div><div class="subs"><span>登録者</span> 9,450人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/zDkCZm2xAow4qKHw9bdWTSSVHvmk-RGDrkopa1roGl6IXaNqMk7SV3AGLNoQjKVxun6fhM9NWg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;奏&lt;/div&gt;'"><div class="profile-info"><div class="name">奏</div><div class="handle">@kanade_desuuuu</div></div></div><div class="desc-wrap"><div class="desc">ボカロP / 映像</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@kanade_desuuuu" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.016</div></div><div class="subs"><span>登録者</span> 2.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/TBCx_hkvEHAQzPo0DekFQ3-huTVuWpnWEKL8vQPlCkHioP6B7L-yh4eub3uTgnvb8OM0Q2w5xw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;い&lt;/div&gt;'"><div class="profile-info"><div class="name">いのうつはSA</div><div class="handle">@nantoka_SA</div></div></div><a class="go" href="https://www.youtube.com/@nantoka_sa" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.017</div></div><div class="subs"><span>登録者</span> 8,480人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/_SvRYUwuIX5uXD5EmDYp-yyRrfJqk7JKeZwmqNLBLvmF9JgbnOQ1E0vLP5iiF3xz7XZWqn6sBOM=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ぽ&lt;/div&gt;'"><div class="profile-info"><div class="name">ぽんず / Ponzu</div><div class="handle">@ponzu_1612</div></div></div><a class="go" href="https://www.youtube.com/@ponzu_1612" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.018</div></div><div class="subs"><span>登録者</span> 2,050人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/h5hS_5OTLBSXbrmAsjhhbkkg94YoibpTnegMOT-xjudSbZUOAmY9GVfaG4pZW1pMybSCYakisQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;結&lt;/div&gt;'"><div class="profile-info"><div class="name">結サ</div><div class="handle">@結サ</div></div></div><div class="desc-wrap"><div class="desc">ゆいさです。曲を作ります。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/channel/UCyyE664q4A0EjfzcVoYE8ew" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.019</div></div><div class="subs"><span>登録者</span> 1.1万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/wl-xtzerudS9LfBIGk71-lP4WFAAE4lzvP8zVlRkm95MGmQzOz3IUnZIE2gOhvzmT_bXaZxZO4I=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ま&lt;/div&gt;'"><div class="profile-info"><div class="name">まかろり</div><div class="handle">@macaronipuberty</div></div></div><div class="desc-wrap"><div class="desc">音楽が好きです。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@macaronipuberty" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.020</div></div><div class="subs"><span>登録者</span> 95.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/9BWhdxOFyeJP93BtqDtjH4OD_Z76QXfVhNtb3AxIkT7aheYgozAsJrrP-mLugEXlHvofrUqY=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;s&lt;/div&gt;'"><div class="profile-info"><div class="name">syudou</div><div class="handle">@syudou_official</div></div></div><div class="desc-wrap"><div class="desc">シンガーソングライター/ボカロP</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@syudou_official" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.021</div></div><div class="subs"><span>登録者</span> 77.4万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/efENO6XeueZ_hdafajfUU-UwC0AAE5hqS22xo0SFe_Kf6HN7T1uHdChJphqP5srCbaTTDTdkDA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;す&lt;/div&gt;'"><div class="profile-info"><div class="name">すりぃ</div><div class="handle">@THREEE_0303</div></div></div><div class="desc-wrap"><div class="desc">音楽やってます。歌ったりもします。
@@ -705,9 +723,11 @@ var D=[
 ["mothy akuno","@mothyakuno7098","https://www.youtube.com/@mothyakuno7098","",[],157000,"https://yt3.ggpht.com/ytc/AIdro_l7qHxpFMXCFRO259zsedBOROtjOWetJ6MvkbVD0CV_Lg=s240-c-k-c0x00ffffff-no-rj"],
 ["南ノ南","@mnmno373","https://www.youtube.com/@mnmno373","ボカロP南ノ南のチャンネルです!!",[],125000,"https://yt3.ggpht.com/SZXGaWVTBgjWGrZSykxM3NtPHZmS1xwp7zcFmCk0LaAsemLweZTl-6rg2OwEIuDb9WHZ3U-dd10=s240-c-k-c0x00ffffff-no-rj"]
 ];
+// 今日の新曲コーナー用データ: items = [チャンネル名, チャンネルURL, アイコンURL, 動画ID, タイトル, 公開日時(ISO)]
+var NEW_SONGS={"updated":"","items":[]};
 
 var PER=100,P=1,L=document.getElementById('list'),Q=document.getElementById('q'),S=document.getElementById('sort'),R_BTN=document.getElementById('reshuffleBtn'),C=document.getElementById('count'),G=document.getElementById('pager');
-var ADMIN_BOX=document.getElementById('adminBox'),KEY_IN=document.getElementById('apiKey'),NEW_URL=document.getElementById('newUrl'),ADD_BTN=document.getElementById('addBtn'),FETCH_BTN=document.getElementById('fetchBtn'),EXPORT_BTN=document.getElementById('exportBtn'),COPY_BTN=document.getElementById('copyBtn'),STATUS=document.getElementById('apiStatus');
+var ADMIN_BOX=document.getElementById('adminBox'),KEY_IN=document.getElementById('apiKey'),NEW_URL=document.getElementById('newUrl'),ADD_BTN=document.getElementById('addBtn'),FETCH_BTN=document.getElementById('fetchBtn'),EXPORT_BTN=document.getElementById('exportBtn'),COPY_BTN=document.getElementById('copyBtn'),STATUS=document.getElementById('apiStatus'),NEWS_BTN=document.getElementById('newsBtn'),NS_BOX=document.getElementById('newSongs');
 
 // シャッフル順序を保持する配列
 var SHUFFLE_ORDER = [];
@@ -816,7 +836,7 @@ async function addNewChannel(){
     var desc = (sn.description || '').trim();
 
     // 配列 D の末尾に新規追加
-    D.push([title, customUrl, canonicalUrl, desc, [], subs, avatar]);
+    D.push([title, customUrl, canonicalUrl, desc, [], subs, avatar, item.id]);
 
     NEW_URL.value = '';
     Q.value = '';
@@ -864,6 +884,7 @@ async function fetchAllSubscribers(){
       var th = item.snippet.thumbnails;
       row[6] = (th.medium && th.medium.url) || (th.default && th.default.url) || '';
     }
+    if(item.id) row[7] = item.id;
   }
 
   try {
@@ -916,7 +937,8 @@ function buildPublicHtml(){
   var rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
   rawHtml = rawHtml.replace('class="admin-box show"', 'class="admin-box"');
   var serializedD = 'var D=[\n' + D.map(function(row){ return JSON.stringify(row); }).join(',\n') + '\n];';
-  return rawHtml.replace(/var D=\[[\s\S]*?\n\];/, serializedD);
+  rawHtml = rawHtml.replace(/var D=\[[\s\S]*?\n\];/, serializedD);
+  return rawHtml.replace(/var NEW_SONGS=[^\n]*;/, function(){ return 'var NEW_SONGS=' + JSON.stringify(NEW_SONGS) + ';'; });
 }
 
 // 公開用HTMLファイルをダウンロードする処理
@@ -945,6 +967,122 @@ async function copyPublicHtml(){
 }
 
 FETCH_BTN.addEventListener('click', fetchAllSubscribers);
+// ===== 今日の新曲コーナー =====
+function jstDate(iso){ return new Date(Date.parse(iso) + 9*3600*1000).toISOString(); }
+
+function renderNewSongs(){
+  var isAdmin = ADMIN_BOX.classList.contains('show');
+  var items = (NEW_SONGS.items || []).slice();
+  if(items.length === 0){
+    if(isAdmin){
+      NS_BOX.style.display = '';
+      NS_BOX.innerHTML = '<h2>🎵 今日の<span>新曲</span>コーナー</h2><div class="ns-empty">まだデータがありません。管理人パネルの「★ 今日の新曲を更新」を押してください。</div>';
+    } else {
+      NS_BOX.style.display = 'none';
+      NS_BOX.innerHTML = '';
+    }
+    return;
+  }
+  var todayJst = jstDate(new Date().toISOString()).slice(0,10);
+  items.sort(function(a,b){ return Date.parse(b[5]) - Date.parse(a[5]); });
+  var latestDay = jstDate(items[0][5]).slice(0,10);
+  var showDay = (latestDay > todayJst) ? todayJst : latestDay;
+  var shown = items.filter(function(it){ return jstDate(it[5]).slice(0,10) === showDay; });
+  if(shown.length === 0) shown = items.slice(0,1);
+  var isToday = showDay === todayJst;
+  var md = showDay.slice(5,7).replace(/^0/,'') + '月' + showDay.slice(8,10).replace(/^0/,'') + '日';
+  var title = isToday ? '今日の<span>新曲</span>' : md + 'の<span>新曲</span>';
+  var meta = '全' + shown.length + '曲';
+  if(!isToday) meta += '（今日の新曲はまだ見つかっていません）';
+  if(NEW_SONGS.updated){
+    var u = jstDate(NEW_SONGS.updated);
+    meta += ' ／ ' + u.slice(5,7).replace(/^0/,'') + '/' + u.slice(8,10).replace(/^0/,'') + ' ' + u.slice(11,16) + ' 更新';
+  }
+  var html = '<h2>🎵 ' + title + 'コーナー</h2><p class="ns-meta">' + esc(meta) + '</p><div class="ns-row">';
+  shown.forEach(function(it){
+    var t = jstDate(it[5]).slice(11,16);
+    html += '<a class="ns-card" href="https://www.youtube.com/watch?v=' + esc(it[3]) + '" target="_blank" rel="noopener">'
+      + '<img class="ns-thumb" src="https://i.ytimg.com/vi/' + esc(it[3]) + '/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">'
+      + '<div class="ns-body"><div class="ns-title">' + esc(it[4]) + '</div>'
+      + '<div class="ns-ch">' + (it[2] ? '<img src="' + esc(it[2]) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '')
+      + '<b>' + esc(it[0]) + '</b><i>' + t + '公開</i></div></div></a>';
+  });
+  html += '</div>';
+  NS_BOX.innerHTML = html;
+  NS_BOX.style.display = '';
+}
+
+// 全チャンネルの最新アップロードを調べて、直近3日以内の動画を新曲として集める（管理人用）
+async function fetchNewSongs(){
+  var apiKey = getValidApiKey();
+  if(!apiKey) return;
+  NEWS_BTN.disabled = true;
+  var base = 'https://www.googleapis.com/youtube/v3/';
+  function checkErr(json){
+    if(json.error){
+      var reason = json.error.errors && json.error.errors[0] && json.error.errors[0].reason;
+      var e = new Error(json.error.message);
+      e.fatal = (reason === 'quotaExceeded' || reason === 'keyInvalid' || reason === 'accessNotConfigured' || reason === 'forbidden' && /not been used|disabled/i.test(json.error.message));
+      throw e;
+    }
+  }
+  try {
+    // 1. チャンネルIDが未取得のものを解決する
+    D.forEach(function(r){
+      if(!r[7]){ var m = r[2].match(/\/channel\/(UC[a-zA-Z0-9_-]+)/); if(m) r[7] = m[1]; }
+    });
+    var need = D.filter(function(r){ return !r[7]; });
+    for(var i = 0; i < need.length; i += 10){
+      var b = need.slice(i, i + 10);
+      STATUS.textContent = 'チャンネルIDを確認中... (' + Math.min(i + 10, need.length) + '/' + need.length + ')';
+      await Promise.all(b.map(async function(r){
+        try {
+          var hm = r[2].match(/\/(@[^/?#]+)/);
+          if(!hm) return;
+          var res = await fetch(base + 'channels?part=id&forHandle=' + encodeURIComponent(decodeURIComponent(hm[1])) + '&key=' + encodeURIComponent(apiKey));
+          var json = await res.json(); checkErr(json);
+          if(json.items && json.items[0]) r[7] = json.items[0].id;
+        } catch(e){ if(e.fatal) throw e; }
+      }));
+    }
+    // 2. 各チャンネルの最新アップロードを取得
+    var targets = D.filter(function(r){ return r[7] && r[7].indexOf('UC') === 0; });
+    var cutoff = Date.now() - 72*3600*1000;
+    var found = [], seen = {};
+    for(var j = 0; j < targets.length; j += 10){
+      var bt = targets.slice(j, j + 10);
+      STATUS.textContent = '新着動画を確認中... (' + Math.min(j + 10, targets.length) + '/' + targets.length + ')　見つかった曲: ' + found.length;
+      await Promise.all(bt.map(async function(r){
+        try {
+          var pl = 'UU' + r[7].slice(2);
+          var res = await fetch(base + 'playlistItems?part=snippet,contentDetails&maxResults=5&playlistId=' + encodeURIComponent(pl) + '&key=' + encodeURIComponent(apiKey));
+          var json = await res.json(); checkErr(json);
+          (json.items || []).forEach(function(it){
+            var vid = it.contentDetails && it.contentDetails.videoId;
+            var at = it.contentDetails && it.contentDetails.videoPublishedAt;
+            var ttl = it.snippet && it.snippet.title;
+            if(!vid || !at || !ttl || seen[vid]) return;
+            if(ttl === 'Private video' || ttl === 'Deleted video') return;
+            if(Date.parse(at) < cutoff || Date.parse(at) > Date.now() + 3600*1000) return;
+            seen[vid] = 1;
+            found.push([r[0], r[2], r[6] || '', vid, ttl, at]);
+          });
+        } catch(e){ if(e.fatal) throw e; }
+      }));
+    }
+    found.sort(function(a,b){ return Date.parse(b[5]) - Date.parse(a[5]); });
+    NEW_SONGS = { updated: new Date().toISOString(), items: found };
+    renderNewSongs();
+    enableExportButtons();
+    STATUS.textContent = '✅ 新曲チェック完了！直近3日間で ' + found.length + ' 曲見つかりました。「HTMLコードをコピー」または「HTMLをダウンロード」で保存してください。';
+  } catch(err){
+    STATUS.textContent = '❌ エラー: ' + (err.message || '通信エラー') + '（※APIの1日の利用上限に達した可能性もあります。翌日にもう一度お試しください）';
+  } finally {
+    NEWS_BTN.disabled = false;
+  }
+}
+NEWS_BTN.addEventListener('click', fetchNewSongs);
+
 ADD_BTN.addEventListener('click', addNewChannel);
 // URLを貼り付けた瞬間に自動で追加する（ボタンを押さなくてOK）
 NEW_URL.addEventListener('paste', function(e){
@@ -1097,6 +1235,7 @@ R_BTN.addEventListener('click',function(){
   draw();
 });
 draw();
+renderNewSongs();
 </script>
 
 
