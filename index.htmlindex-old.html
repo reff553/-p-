@@ -81,6 +81,13 @@ a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;f
 .ns-ch img{width:20px;height:20px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--sub-bg)}
 .ns-ch b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .ns-ch i{font-style:normal;flex-shrink:0}
+.ns-item{flex:0 0 220px;display:flex;flex-direction:column;gap:4px;scroll-snap-align:start}
+.ns-item .ns-card{flex:none;width:auto}
+.ns-item.off .ns-card{opacity:.5}
+.ns-pick{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink);padding:2px 4px}
+.ns-pick input{width:18px;height:18px;accent-color:#e8337f}
+.ns-vo{font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;background:var(--tag);color:var(--tagi)}
+.ns-adm{font-size:12px;color:var(--acc);font-weight:700;margin:0 0 6px}
 .ns-empty{font-size:13px;color:var(--sub);padding:8px 0}
 </style>
 </head>
@@ -938,7 +945,12 @@ function buildPublicHtml(){
   rawHtml = rawHtml.replace('class="admin-box show"', 'class="admin-box"');
   var serializedD = 'var D=[\n' + D.map(function(row){ return JSON.stringify(row); }).join(',\n') + '\n];';
   rawHtml = rawHtml.replace(/var D=\[[\s\S]*?\n\];/, serializedD);
-  return rawHtml.replace(/var NEW_SONGS=[^\n]*;/, function(){ return 'var NEW_SONGS=' + JSON.stringify(NEW_SONGS) + ';'; });
+  rawHtml = rawHtml.replace(/<section id="newSongs"[\s\S]*?<\/section>/, function(){ return nsPublicSection(); });
+  return rawHtml.replace(/var NEW_SONGS=[^\n]*;/, function(){
+    // 一般公開用ファイルには、公開に設定した曲だけを埋め込む（非公開の候補は含めない）
+    var pub = { updated: NEW_SONGS.updated, items: (NEW_SONGS.items || []).filter(function(it){ return it[7] === 1; }) };
+    return 'var NEW_SONGS=' + JSON.stringify(pub) + ';';
+  });
 }
 
 // 公開用HTMLファイルをダウンロードする処理
@@ -968,51 +980,105 @@ async function copyPublicHtml(){
 
 FETCH_BTN.addEventListener('click', fetchAllSubscribers);
 // ===== 今日の新曲コーナー =====
+// items = [チャンネル名, チャンネルURL, アイコンURL, 動画ID, タイトル, 公開日時(ISO), ボカロ判定(0/1), 一般公開(0/1)]
 function jstDate(iso){ return new Date(Date.parse(iso) + 9*3600*1000).toISOString(); }
+function mdOf(j){ return j.slice(5,7).replace(/^0/,'') + '/' + j.slice(8,10).replace(/^0/,''); }
 
-function renderNewSongs(){
-  var isAdmin = ADMIN_BOX.classList.contains('show');
-  var items = (NEW_SONGS.items || []).slice();
-  if(items.length === 0){
-    if(isAdmin){
-      NS_BOX.style.display = '';
-      NS_BOX.innerHTML = '<h2>🎵 今日の<span>新曲</span>コーナー</h2><div class="ns-empty">まだデータがありません。管理人パネルの「★ 今日の新曲を更新」を押してください。</div>';
-    } else {
-      NS_BOX.style.display = 'none';
-      NS_BOX.innerHTML = '';
-    }
-    return;
-  }
-  var todayJst = jstDate(new Date().toISOString()).slice(0,10);
-  items.sort(function(a,b){ return Date.parse(b[5]) - Date.parse(a[5]); });
-  var latestDay = jstDate(items[0][5]).slice(0,10);
-  var showDay = (latestDay > todayJst) ? todayJst : latestDay;
-  var shown = items.filter(function(it){ return jstDate(it[5]).slice(0,10) === showDay; });
-  if(shown.length === 0) shown = items.slice(0,1);
-  var isToday = showDay === todayJst;
-  var md = showDay.slice(5,7).replace(/^0/,'') + '月' + showDay.slice(8,10).replace(/^0/,'') + '日';
-  var title = isToday ? '今日の<span>新曲</span>' : md + 'の<span>新曲</span>';
-  var meta = '全' + shown.length + '曲';
-  if(!isToday) meta += '（今日の新曲はまだ見つかっていません）';
-  if(NEW_SONGS.updated){
-    var u = jstDate(NEW_SONGS.updated);
-    meta += ' ／ ' + u.slice(5,7).replace(/^0/,'') + '/' + u.slice(8,10).replace(/^0/,'') + ' ' + u.slice(11,16) + ' 更新';
-  }
-  var html = '<h2>🎵 ' + title + 'コーナー</h2><p class="ns-meta">' + esc(meta) + '</p><div class="ns-row">';
-  shown.forEach(function(it){
-    var t = jstDate(it[5]).slice(11,16);
-    html += '<a class="ns-card" href="https://www.youtube.com/watch?v=' + esc(it[3]) + '" target="_blank" rel="noopener">'
-      + '<img class="ns-thumb" src="https://i.ytimg.com/vi/' + esc(it[3]) + '/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">'
-      + '<div class="ns-body"><div class="ns-title">' + esc(it[4]) + '</div>'
-      + '<div class="ns-ch">' + (it[2] ? '<img src="' + esc(it[2]) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '')
-      + '<b>' + esc(it[0]) + '</b><i>' + t + '公開</i></div></div></a>';
-  });
-  html += '</div>';
-  NS_BOX.innerHTML = html;
-  NS_BOX.style.display = '';
+// 曲ではない動画（歌ってみた・配信・告知など）を除外するためのタイトル判定
+var NS_EXCLUDE = /(歌ってみた|踊ってみた|弾いてみた|叩いてみた|歌わせて|歌枠|カバー|\bcover\b|配信|生放送|切り抜き|実況|解説|講座|メイキング|制作過程|作業風景|告知|お知らせ|雑談|vlog|shorts|XFD|クロスフェード|ティザー|teaser|予告|トレーラー|trailer|\blive\b|ライブ映像|ASMR|コメント返信|報告|アンケート|募集|ご挨拶|振り返り|質問)/i;
+// ボカロ曲らしさの判定（タイトル・概要欄・タグに歌声合成ソフト名があるか）
+var NS_VOCAL = /(初音ミク|初音|ミクさん|HATSUNE|MIKU|鏡音|KAGAMINE|リン・レン|巡音|ルカ|GUMI|MEIKO|KAITO|VOCALOID|ボカロ|ボーカロイド|可不|KAFU|重音テト|歌愛ユキ|音街ウナ|SynthV|Synthesizer V|CeVIO|UTAU|VOICEVOX|flower|v flower|星界|ONE\b|裏命|羽累|狐子|Eleanor|SOLARIA|歌声合成)/i;
+var NS_VOCAL_CS = /(\bIA\b|\bMiku\b|\bGumi\b)/;
+
+function parseDur(d){
+  var m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d || '');
+  if(!m) return 0;
+  return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
 }
 
-// 全チャンネルの最新アップロードを調べて、直近3日以内の動画を新曲として集める（管理人用）
+function nsItems(admin){
+  var items = (NEW_SONGS.items || []).slice();
+  items.sort(function(a,b){ return Date.parse(b[5]) - Date.parse(a[5]); });
+  return admin ? items : items.filter(function(it){ return it[7] === 1; });
+}
+
+function nsCard(it, admin){
+  var j = jstDate(it[5]);
+  var when = (admin ? mdOf(j) + ' ' : '') + j.slice(11,16) + '公開';
+  var inner = '<a class="ns-card" href="https://www.youtube.com/watch?v=' + esc(it[3]) + '" target="_blank" rel="noopener">'
+    + '<img class="ns-thumb" src="https://i.ytimg.com/vi/' + esc(it[3]) + '/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">'
+    + '<div class="ns-body"><div class="ns-title">' + esc(it[4]) + '</div>'
+    + '<div class="ns-ch">' + (it[2] ? '<img src="' + esc(it[2]) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '')
+    + '<b>' + esc(it[0]) + '</b><i>' + when + '</i></div></div></a>';
+  if(!admin) return '<div class="ns-item">' + inner + '</div>';
+  return '<div class="ns-item' + (it[7] === 1 ? '' : ' off') + '">' + inner
+    + '<label class="ns-pick"><input type="checkbox" class="ns-chk" data-vid="' + esc(it[3]) + '"' + (it[7] === 1 ? ' checked' : '') + '> 一般公開する'
+    + (it[6] === 1 ? ' <span class="ns-vo">🎤ボカロ判定</span>' : '') + '</label></div>';
+}
+
+function nsAdminCountText(){
+  var all = NEW_SONGS.items || [];
+  var pub = all.filter(function(it){ return it[7] === 1; }).length;
+  return '管理人表示：チェックを入れた曲だけが一般公開されます（公開 ' + pub + '曲 / 候補 ' + all.length + '曲）';
+}
+
+// admin=true: 管理人用（候補すべて＋チェックボックス） / false: 一般公開用（公開に設定した曲だけ）
+function buildNsHtml(admin){
+  var items = nsItems(admin);
+  if(items.length === 0){
+    return admin
+      ? '<h2>🎵 今日の<span>新曲</span>コーナー</h2><div class="ns-empty">まだ候補がありません。管理人パネルの「★ 今日の新曲を更新」を押してください。</div>'
+      : '';
+  }
+  var shown = items, title = '今日の<span>新曲</span>', meta = '';
+  if(!admin){
+    var todayJst = jstDate(new Date().toISOString()).slice(0,10);
+    var latestDay = jstDate(items[0][5]).slice(0,10);
+    var showDay = (latestDay > todayJst) ? todayJst : latestDay;
+    shown = items.filter(function(it){ return jstDate(it[5]).slice(0,10) === showDay; });
+    if(shown.length === 0) shown = items.slice(0,1);
+    if(showDay !== todayJst){
+      title = mdOf(showDay) .replace('/','月') + '日の<span>新曲</span>';
+      meta = '（今日の新曲はまだ見つかっていません）';
+    }
+    meta = '全' + shown.length + '曲' + (meta ? ' ' + meta : '');
+    if(NEW_SONGS.updated){
+      var u = jstDate(NEW_SONGS.updated);
+      meta += ' ／ ' + mdOf(u) + ' ' + u.slice(11,16) + ' 更新';
+    }
+  }
+  var html = '<h2>🎵 ' + title + 'コーナー</h2>'
+    + (admin ? '<p class="ns-adm" id="nsAdminCount">' + esc(nsAdminCountText()) + '</p>' : '<p class="ns-meta">' + esc(meta) + '</p>')
+    + '<div class="ns-row">' + shown.map(function(it){ return nsCard(it, admin); }).join('') + '</div>';
+  return html;
+}
+
+function renderNewSongs(){
+  var html = buildNsHtml(ADMIN_BOX.classList.contains('show'));
+  NS_BOX.innerHTML = html;
+  NS_BOX.style.display = html ? '' : 'none';
+}
+
+// 管理人表示：チェックボックスで一般公開する曲を選ぶ
+NS_BOX.addEventListener('change', function(e){
+  var t = e.target;
+  if(!t.classList || !t.classList.contains('ns-chk')) return;
+  var vid = t.getAttribute('data-vid');
+  (NEW_SONGS.items || []).forEach(function(it){ if(it[3] === vid) it[7] = t.checked ? 1 : 0; });
+  var item = t.closest('.ns-item');
+  if(item) item.classList.toggle('off', !t.checked);
+  var c = document.getElementById('nsAdminCount');
+  if(c) c.textContent = nsAdminCountText();
+  enableExportButtons();
+});
+
+// 公開用HTMLに埋め込む「今日の新曲」セクション（一般閲覧者向け）
+function nsPublicSection(){
+  var html = buildNsHtml(false);
+  return '<section id="newSongs" class="ns"' + (html ? '' : ' style="display:none"') + '>' + html + '</section>';
+}
+
+// 全チャンネルの最新アップロードを調べ、曲だけを候補にする（管理人用）
 async function fetchNewSongs(){
   var apiKey = getValidApiKey();
   if(!apiKey) return;
@@ -1022,7 +1088,7 @@ async function fetchNewSongs(){
     if(json.error){
       var reason = json.error.errors && json.error.errors[0] && json.error.errors[0].reason;
       var e = new Error(json.error.message);
-      e.fatal = (reason === 'quotaExceeded' || reason === 'keyInvalid' || reason === 'accessNotConfigured' || reason === 'forbidden' && /not been used|disabled/i.test(json.error.message));
+      e.fatal = (reason === 'quotaExceeded' || reason === 'keyInvalid' || reason === 'accessNotConfigured' || (reason === 'forbidden' && /not been used|disabled/i.test(json.error.message)));
       throw e;
     }
   }
@@ -1045,13 +1111,13 @@ async function fetchNewSongs(){
         } catch(e){ if(e.fatal) throw e; }
       }));
     }
-    // 2. 各チャンネルの最新アップロードを取得
+    // 2. 各チャンネルの最新アップロードを取得（直近3日以内）
     var targets = D.filter(function(r){ return r[7] && r[7].indexOf('UC') === 0; });
     var cutoff = Date.now() - 72*3600*1000;
-    var found = [], seen = {};
+    var cand = [], seen = {};
     for(var j = 0; j < targets.length; j += 10){
       var bt = targets.slice(j, j + 10);
-      STATUS.textContent = '新着動画を確認中... (' + Math.min(j + 10, targets.length) + '/' + targets.length + ')　見つかった曲: ' + found.length;
+      STATUS.textContent = '新着動画を確認中... (' + Math.min(j + 10, targets.length) + '/' + targets.length + ')　候補: ' + cand.length;
       await Promise.all(bt.map(async function(r){
         try {
           var pl = 'UU' + r[7].slice(2);
@@ -1064,17 +1130,46 @@ async function fetchNewSongs(){
             if(!vid || !at || !ttl || seen[vid]) return;
             if(ttl === 'Private video' || ttl === 'Deleted video') return;
             if(Date.parse(at) < cutoff || Date.parse(at) > Date.now() + 3600*1000) return;
+            if(NS_EXCLUDE.test(ttl)) return;
             seen[vid] = 1;
-            found.push([r[0], r[2], r[6] || '', vid, ttl, at]);
+            cand.push({ row: r, vid: vid, at: at, title: ttl });
           });
         } catch(e){ if(e.fatal) throw e; }
       }));
+    }
+    // 3. 動画の詳細（長さ・ライブ配信かどうか・概要欄・タグ）で曲かどうかを判定
+    var prev = {};
+    (NEW_SONGS.items || []).forEach(function(it){ prev[it[3]] = it; });
+    var found = [];
+    for(var k = 0; k < cand.length; k += 50){
+      var chunk = cand.slice(k, k + 50);
+      STATUS.textContent = '曲かどうかを判定中... (' + Math.min(k + 50, cand.length) + '/' + cand.length + ')';
+      var res2 = await fetch(base + 'videos?part=snippet,contentDetails,liveStreamingDetails&id=' + chunk.map(function(c){ return c.vid; }).join(',') + '&key=' + encodeURIComponent(apiKey));
+      var json2 = await res2.json(); checkErr(json2);
+      var vmap = {};
+      (json2.items || []).forEach(function(v){ vmap[v.id] = v; });
+      chunk.forEach(function(c){
+        var v = vmap[c.vid];
+        if(!v) return;
+        if(v.liveStreamingDetails) return;                              // 配信・配信アーカイブ
+        if(v.snippet && v.snippet.liveBroadcastContent && v.snippet.liveBroadcastContent !== 'none') return;
+        var sec = parseDur(v.contentDetails && v.contentDetails.duration);
+        if(sec <= 60 || sec > 15*60) return;                            // ショート動画・長尺（作業用など）を除外
+        var sn = v.snippet || {};
+        var text = c.title + '\n' + (sn.description || '') + '\n' + (sn.tags || []).join(' ');
+        if(/#shorts/i.test(text)) return;
+        var vocal = (NS_VOCAL.test(text) || NS_VOCAL_CS.test(text)) ? 1 : 0;
+        var old = prev[c.vid];
+        var pub = old && old[7] !== undefined ? old[7] : vocal;          // 前回の公開/非公開の選択は引き継ぐ。新規はボカロ判定のものだけ公開
+        found.push([c.row[0], c.row[2], c.row[6] || '', c.vid, c.title, c.at, vocal, pub]);
+      });
     }
     found.sort(function(a,b){ return Date.parse(b[5]) - Date.parse(a[5]); });
     NEW_SONGS = { updated: new Date().toISOString(), items: found };
     renderNewSongs();
     enableExportButtons();
-    STATUS.textContent = '✅ 新曲チェック完了！直近3日間で ' + found.length + ' 曲見つかりました。「HTMLコードをコピー」または「HTMLをダウンロード」で保存してください。';
+    var pubN = found.filter(function(x){ return x[7] === 1; }).length;
+    STATUS.textContent = '✅ 完了！曲の候補 ' + found.length + '曲のうち、ボカロ判定の ' + pubN + '曲を公開に設定しました。コーナー内のチェックで調整し、「HTMLコードをコピー」で保存してください。';
   } catch(err){
     STATUS.textContent = '❌ エラー: ' + (err.message || '通信エラー') + '（※APIの1日の利用上限に達した可能性もあります。翌日にもう一度お試しください）';
   } finally {
