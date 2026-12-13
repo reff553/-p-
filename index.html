@@ -67,7 +67,7 @@ a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;f
 .add-row input{flex:1;min-width:0}
 .api-status{width:100%;font-size:12px;color:var(--sub);margin:2px 0 0;line-height:1.5}
 
-/* 今日の新曲コーナー */
+/* 今週の新曲コーナー */
 .ns{max-width:760px;margin:0 auto;padding:4px 16px 8px}
 .ns h2{font-size:18px;margin:8px 0 2px}
 .ns h2 span{color:#e8337f}
@@ -94,7 +94,7 @@ a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;f
 <body>
 <header>
   <h1>ボカロP<span>図鑑</span></h1>
-  <p class="sub" id="count">登録 609人 / 7/7ページ</p>
+  <p class="sub" id="count">登録 609人 / 1/7ページ</p>
   <div class="controls">
     <input id="q" type="search" placeholder="名前・キーワードで検索">
     <select id="sort" aria-label="並び替え">
@@ -116,38 +116,363 @@ a.go{display:inline-block;font-size:13px;color:var(--acc);text-decoration:none;f
       <button id="addBtn" type="button">＋ 追加</button>
     </div>
     <div class="admin-divider"></div>
-    <button id="newsBtn" type="button">★ 今日の新曲を更新</button>
+    <button id="newsBtn" type="button">★ 今週の新曲を更新</button>
     <button id="fetchBtn" type="button">1. 全員の登録者数・アイコンを最新化</button>
     <button id="exportBtn" class="sec" type="button">2. HTMLをダウンロード</button>
     <button id="copyBtn" class="copy" type="button">HTMLコードをコピー</button>
     <p class="api-status" id="apiStatus">✅ No.609 に「肥えた犬」を追加しました！反映するには「HTMLコードをコピー」または「HTMLをダウンロード」を押して保存してください。</p>
   </div>
 </header>
-<section id="newSongs" class="ns"><h2>🎵 今日の<span>新曲</span>コーナー</h2><p class="ns-meta">全1曲 ／ 12/13 13:33 更新</p><div class="ns-row"><div class="ns-item"><a class="ns-card" href="https://www.youtube.com/watch?v=sVD-0QDIJRk" target="_blank" rel="noopener"><img class="ns-thumb" src="https://i.ytimg.com/vi/sVD-0QDIJRk/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="ns-body"><div class="ns-title">如何様ファンタジア/初音ミク&amp;重音テト (Ikasama Fantasia / Hatsune Miku &amp; Kasane Teto)</div><div class="ns-ch"><img src="https://yt3.ggpht.com/pVx9dO9CDQY3Wg4mqqS-VfO30m38yCJdSMy4LGML3z3lc9NH9txdB0OllnXV3twZB8fFlXYoz2w=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer"><b>IVI-III.(イヴィーさん。)</b><i>00:00公開</i></div></div></a></div></div></section>
-<main id="list"><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.601</div></div><div class="subs"><span>登録者</span> 49人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ZLEoDP619_PV0oMtLYexHwZCC_oSmzmowl-Wysdd1K5kz2XuIZQ31hofNp_zpMlDOJnTgSXWOw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;秋&lt;/div&gt;'"><div class="profile-info"><div class="name">秋名こん / Akina Kon</div><div class="handle">@akinakon04</div></div></div><div class="desc-wrap"><div class="desc">コンコン！</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@akinakon04" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.602</div></div><div class="subs"><span>登録者</span> 140人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/lbnk-8AjPh-Xokgkn7Rvaz11tb9G67Y2XbYd0BsaaMBGfjvo0XGEDCids7U_vMkxHmvG8NkHFg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;D&lt;/div&gt;'"><div class="profile-info"><div class="name">Dcotton</div><div class="handle">@d-cotton-l8d</div></div></div><div class="desc-wrap"><div class="desc">ボカロ曲を投稿しています。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@d-cotton-l8d" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.603</div></div><div class="subs"><span>登録者</span> 12.5万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/w_o86sx8HyjzLGkQ83wZNoPsmYQ89au0-e2iNBhX6G_2KFR94Pgtut3PcrOT5rbFaDd5F7Cohg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;式&lt;/div&gt;'"><div class="profile-info"><div class="name">式浦躁吾</div><div class="handle">@shikiura</div></div></div><div class="desc-wrap"><div class="desc">憂鬱</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@shikiura" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.604</div></div><div class="subs"><span>登録者</span> 1,210人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/pa0pvk8hKN2QEAPXWFkbvGcbcFRfJCSHbZknDqg8_8JccYz5SJ4WdVyOj6P-ywM39JtgEzIisV0=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;水&lt;/div&gt;'"><div class="profile-info"><div class="name">水豹</div><div class="handle">@azarasi_haru</div></div></div><div class="desc-wrap"><div class="desc">あざらしと読みます🍆(･ω･っ)З 
-I read it as "azarasi". 
+<section id="newSongs" class="ns"><h2>🎵 今週の<span>新曲</span>コーナー</h2><p class="ns-meta">全1曲 ／ 12/13 13:33 更新</p><div class="ns-row"><div class="ns-item"><a class="ns-card" href="https://www.youtube.com/watch?v=sVD-0QDIJRk" target="_blank" rel="noopener"><img class="ns-thumb" src="https://i.ytimg.com/vi/sVD-0QDIJRk/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="ns-body"><div class="ns-title">如何様ファンタジア/初音ミク&amp;重音テト (Ikasama Fantasia / Hatsune Miku &amp; Kasane Teto)</div><div class="ns-ch"><img src="https://yt3.ggpht.com/pVx9dO9CDQY3Wg4mqqS-VfO30m38yCJdSMy4LGML3z3lc9NH9txdB0OllnXV3twZB8fFlXYoz2w=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer"><b>IVI-III.(イヴィーさん。)</b><i>00:00公開</i></div></div></a></div></div></section>
+<main id="list"><div class="card"><div class="card-top"><div class="card-left"><span class="rank r1">1位</span><div class="no">No.506</div></div><div class="subs"><span>登録者</span> 879万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/xB24hncKVt--p4KvueOO2EffJlsQUzUGelLYpEgtuaNTq5eAYHDjypMi8tAhwli_v3QKcrnh=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;K&lt;/div&gt;'"><div class="profile-info"><div class="name">Kenshi Yonezu  米津玄師</div><div class="handle">@kenshiyonezu</div></div></div><div class="desc-wrap"><div class="desc">Kenshi Yonezu / HACHI Official Channel
+https://www.youtube.com/@KenshiYonezu
 
-- Twitter💬
-https://twitter.com/azarasi_haru
+Musician / Illustrator
+Kenshi Yonezu  is Real Name  /  HACHI  is  VOCALOID Producer Name</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@kenshiyonezu" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank r2">2位</span><div class="no">No.579</div></div><div class="subs"><span>登録者</span> 750万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/y6q758b0MjT6HIK2YIqUY0Vn3YanapJBTYIYEYHZmSqehYW_dpPGvrM2FhHCqiIqciQznTq7KJI=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;Y&lt;/div&gt;'"><div class="profile-info"><div class="name">YOASOBI</div><div class="handle">@yoasobi_official</div></div></div><div class="desc-wrap"><div class="desc">小説を音楽にするユニットYOASOBI
+Vocal: ikura, Composer: Ayase</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@yoasobi_official" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank r3">3位</span><div class="no">No.521</div></div><div class="subs"><span>登録者</span> 566万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/xa-X79VJeydvn8QKb-bhkfoO0ZZ-ClwExN4LR6A_z5i3hPNdG3Q5OoC5dk8OGJHejag1_rjT4g=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;E&lt;/div&gt;'"><div class="profile-info"><div class="name">Eve</div><div class="handle">@ooo0eve0ooo</div></div></div><div class="desc-wrap"><div class="desc">Eve - OFFICIAL CHANNEL</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@ooo0eve0ooo" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">4位</span><div class="no">No.578</div></div><div class="subs"><span>登録者</span> 410万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_kVKEa-EG-3DL3jnIwzZ13S4zo8G57by8Gq-nJLBOcuqg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ヨ&lt;/div&gt;'"><div class="profile-info"><div class="name">ヨルシカ / n-buna Official</div><div class="handle">@nbuna</div></div></div><div class="desc-wrap"><div class="desc">ヨルシカ / n-buna official channel</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@nbuna" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">5位</span><div class="no">No.546</div></div><div class="subs"><span>登録者</span> 362万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_k_u2u2Y1q6jnYozbXVpOI58dAtwGZ_OLczgH9aRCpy2D0=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ま&lt;/div&gt;'"><div class="profile-info"><div class="name">まふまふちゃんねる</div><div class="handle">@uni_mafumafu</div></div></div><div class="desc-wrap"><div class="desc">まふまふ　mafumafu official channel
 
-- 二次創作ガイドライン (Guidelines for derivative works)
-公序良俗に反しない範囲での二次利用や二次創作を認めます。
-Secondary use and secondary creation are permitted to the extent that they do not offend public order and morals.</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@azarasi_haru" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.605</div></div><div class="subs"><span>登録者</span> 2,910人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_mebrWZLrZa2Neh7AmQo3hzHeTdmetnXkhPhayQ9XR22Q=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;X&lt;/div&gt;'"><div class="profile-info"><div class="name">Xack</div><div class="handle">@xack_ray</div></div></div><div class="desc-wrap"><div class="desc">音楽を作るなどします</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@xack_ray" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.606</div></div><div class="subs"><span>登録者</span> 708人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_mX9vb1BqMMIFvyUg8gMUXAXgngSZVW8x_19DxuKkzLQA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ま&lt;/div&gt;'"><div class="profile-info"><div class="name">まめぼとる</div><div class="handle">@beanbottle</div></div></div><div class="desc-wrap"><div class="desc">ポップなものを目指してます。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@beanbottle" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.607</div></div><div class="subs"><span>登録者</span> 52人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/GV4ShZ9pl8QwZzcihcRQyohsmL3swpK9L6V8NmIaZ7r5dXM4SzOcS2pbEhKvSNMQAA4ZX_2x=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;朱&lt;/div&gt;'"><div class="profile-info"><div class="name">朱魅フージ</div><div class="handle">@shubi_dame_zettai_x</div></div></div><a class="go" href="https://www.youtube.com/@shubi_dame_zettai_x" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.608</div></div><div class="subs"><span>登録者</span> 705人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/G3P8iYhbho52brWiJVoT8f3e9DwJLgeO4RRUAUjMiczKX1Wnb-30KGgiqp3OOPkJebg5H_9CyQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;†&lt;/div&gt;'"><div class="profile-info"><div class="name">†††room</div><div class="handle">@daga_room</div></div></div><div class="desc-wrap"><div class="desc">はじめまして、†††(十字三連)と申します。
-この度はお立ち寄り頂きありがとうございます。
+のんびり楽しくやっていきます(´ｌωｌ｀)</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@uni_mafumafu" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">6位</span><div class="no">No.134</div></div><div class="subs"><span>登録者</span> 292万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_kCM5A4TC5NoWlTRfc9CwhATeaUBFzeBTYcLI9PO0a5ZVU=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;D&lt;/div&gt;'"><div class="profile-info"><div class="name">DECO*27</div><div class="handle">@deco27</div></div></div><div class="desc-wrap"><div class="desc">DECO*27 Official YouTube Channel</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@deco27" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">7位</span><div class="no">No.576</div></div><div class="subs"><span>登録者</span> 290万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/TZeCl9q3Q_iWidkOPUGB8AMqXR3Xi4tDjJnZm7qRj_4laxrbPZJhbN-5nOvgsVFUYfS167Rw3BE=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;H&lt;/div&gt;'"><div class="profile-info"><div class="name">HoneyWorks OFFICIAL</div><div class="handle">@honeyworksofficial</div></div></div><div class="desc-wrap"><div class="desc">HoneyWorks（通称：ハニワ）は、動画投稿サイトで活動するクリエイターユニット。
 
-基本的に絵や漫画を描いて生きている人です。
-3L問わずすべて描きます。全部好きです。
-ボカロはリンちゃん推しであり鏡音推しです。
+メンバー
+Gom （ゴム・作編曲・プロデュースを担当。)
+shito （シト・作編曲・プロデュースを担当。)
+ヤマコ （イラスト、ムービー担当。)</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@honeyworksofficial" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">8位</span><div class="no">No.580</div></div><div class="subs"><span>登録者</span> 243万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/yaJBLBUa0Or33zvXiaWVe19CFr-sd1ZiQb_4ddAnbIIp8jHueVoZIjMtmR5vsPG4r4V8DWYwVA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;粗&lt;/div&gt;'"><div class="profile-info"><div class="name">粗品 Official Channel</div><div class="handle">@soshina</div></div></div><div class="desc-wrap"><div class="desc">霜降り明星の粗品のチャンネルです
+よろしくお願いします</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@soshina" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">9位</span><div class="no">No.453</div></div><div class="subs"><span>登録者</span> 211万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_mnDmy4CicDbE3sAr70vTUQmCcBFpHaw3GvxNXuiFmoUA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;m&lt;/div&gt;'"><div class="profile-info"><div class="name">marasy8</div><div class="handle">@marasy8</div></div></div><div class="desc-wrap"><div class="desc">まらしぃです。ピアノ弾きます。
 
-history▸▹
-2014/10/27　登録
-2020/04/12　音楽投稿開始
-2020/10/05　ヘッダー画像設定(リン、レン、十架)
-2021/03/11　ヘッダー画像にだーつちゃん追加
-2022/06/29　チャンネル登録者数100人突破(ありがとうございます！)
-2024/05/29　ヘッダー画像にミク&amp;テト追加</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@daga_room" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><div class="no">No.609</div></div><div class="subs"><span>登録者</span> 185人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/sbKNC9wU4hFiw5L5rvzKqGKVYxW9BKsRqJjWdz7ZJwkxeMYgLLeDWW5cEcFO1wCRR-66KLD0baQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;肥&lt;/div&gt;'"><div class="profile-info"><div class="name">肥えた犬</div><div class="handle">@big_and_fat_dog</div></div></div><div class="desc-wrap"><div class="desc">ボカロPです
-I’m Vocaloid producer.</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@big_and_fat_dog" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div></main>
-<div id="pager"><button class="pg" data-p="6">‹</button><button class="pg" data-p="1">1</button><button class="pg" data-p="2">2</button><span class="dots">···</span><button class="pg" data-p="6">6</button><button class="pg on" data-p="7">7</button></div>
+Piano,Anime Music,Vocaloid,Touhou,etc.
+Thank you for your subscribing.
+
+Vtuberデビューしました！
+まらしぃちゃんの応援、チャンネル登録よろしくね
+https://www.youtube.com/@marasychan</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@marasy8" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">10位</span><div class="no">No.419</div></div><div class="subs"><span>登録者</span> 170万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/_DrHHWxofPHBbi-Jy-Yfsdz1NfW3fU1Fed5UzOfGIjr73uJS6Ns2Xqy5Msr97Q6eXzlxVuHETw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ピ&lt;/div&gt;'"><div class="profile-info"><div class="name">ピノキオピー PINOCCHIOP OFFICIAL CHANNEL</div><div class="handle">@pinocchiop</div></div></div><div class="desc-wrap"><div class="desc">ピノキオピーの公式YouTubeチャンネルです。
+VOCALOIDを使った楽曲を制作しています。
+
+PinocchioP's Official YouTube Channel.
+Composing music using VOCALOID.</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@pinocchiop" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">11位</span><div class="no">No.235</div></div><div class="subs"><span>登録者</span> 168万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/YFgCcvv5OAQRdGAc1XvDpwTk3mDpnmtBvtVmHSFo5OuGlhApx-REnasP7ZSEyGy3UeRJYR6-=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;K&lt;/div&gt;'"><div class="profile-info"><div class="name">Kikuo</div><div class="handle">@kikuo_sound</div></div></div><div class="desc-wrap"><div class="desc">Kikuo - Music Producer (JP)</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@kikuo_sound" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">12位</span><div class="no">No.135</div></div><div class="subs"><span>登録者</span> 153万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/RpY4QKxCb03ZURM-aCfDOSGncglNqMAqAmHExcIJZMLCVcRbnZ4UQ9AHTRykI9tr6Gk2Dzjd=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;K&lt;/div&gt;'"><div class="profile-info"><div class="name">Kanaria</div><div class="handle">@kanaria9704</div></div></div><a class="go" href="https://www.youtube.com/@kanaria9704" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">13位</span><div class="no">No.131</div></div><div class="subs"><span>登録者</span> 148万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_mzMPXMRObwV18US8XIsVzapEc2RuqWJhNokzj8iswv16I=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;M&lt;/div&gt;'"><div class="profile-info"><div class="name">MARETU</div><div class="handle">@maretuch</div></div></div><div class="desc-wrap"><div class="desc">(っ´ω`ｃ) ⊂(ﾟДﾟ⊂⌒つ</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@maretuch" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">14位</span><div class="no">No.575</div></div><div class="subs"><span>登録者</span> 136万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/WxwAUNuEUtkY_WT52xwfWw_dP9cHmZbuVer2QeOxKuvQdiBiFFY7hmFhgy-i6XYn-CCRYuB6=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ツ&lt;/div&gt;'"><div class="profile-info"><div class="name">ツユ</div><div class="handle">@tuyu_official</div></div></div><a class="go" href="https://www.youtube.com/@tuyu_official" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">15位</span><div class="no">No.570</div></div><div class="subs"><span>登録者</span> 112万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/PX5d-0fex9InRw4Rqw8msqjeWdtm0Au0Fe6lEg5lVeKZcSbFOdPZCsuAoffq5uwa-0hhVc7k=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;さ&lt;/div&gt;'"><div class="profile-info"><div class="name">さたぱんP (Sata)</div><div class="handle">@satapanpi</div></div></div><div class="desc-wrap"><div class="desc">刺激的に歌ったり弾いたり、刺激的なボカロ曲作る。お仕事はメールよりお願いします。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@satapanpi" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">16位</span><div class="no">No.195</div></div><div class="subs"><span>登録者</span> 109万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ULrb2OnNdA8z-hiqyqRFxmNaeuMq9_QwjU1tSyQB9Rekt9OIizfS9Y4wb_rdqLDmy7u3QIQqiQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;マ&lt;/div&gt;'"><div class="profile-info"><div class="name">マイキ</div><div class="handle">@マイキ</div></div></div><div class="desc-wrap"><div class="desc">■ ドラマーシンガー ■ボカロの時はMAIKI P</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@マイキ" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">17位</span><div class="no">No.237</div></div><div class="subs"><span>登録者</span> 109万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_ndXH0qR6kSStW5RN8mD9dPj-hXGKSdL7HMutj4b7Qb6g=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;O&lt;/div&gt;'"><div class="profile-info"><div class="name">Orangestar</div><div class="handle">@orangestaras</div></div></div><a class="go" href="https://www.youtube.com/@orangestaras" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">18位</span><div class="no">No.199</div></div><div class="subs"><span>登録者</span> 103万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/A4RF46l8LFRVFCBARJdwDXez9XQKfn7FWsMO-D7d05OWB7EFL8cVUdgds3ATQHj3tdjkgrNRWg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;キ&lt;/div&gt;'"><div class="profile-info"><div class="name">キタニタツヤ / Tatsuya Kitani</div><div class="handle">@tatsuyakitani_official</div></div></div><div class="desc-wrap"><div class="desc">キタニタツヤ / Tatsuya Kitani Official YouTube Channel</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@tatsuyakitani_official" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">19位</span><div class="no">No.124</div></div><div class="subs"><span>登録者</span> 97.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_neIb4RiXJ-Cd9q1bkPIKJNuMm6D3_NX4p8RQkwaRAvTek=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;稲&lt;/div&gt;'"><div class="profile-info"><div class="name">稲葉曇</div><div class="handle">@inabakumori</div></div></div><div class="desc-wrap"><div class="desc">inabakumori Official Channel
+Vocaloid Producer (JP)
+稲葉曇の公式チャンネルです。VOCALOID楽曲を投稿します。</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@inabakumori" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">20位</span><div class="no">No.326</div></div><div class="subs"><span>登録者</span> 96.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_kYuT6TBzqaS83D_FhEoFwnlzuDgm_uiYPSk85G5IUBDA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;か&lt;/div&gt;'"><div class="profile-info"><div class="name">かいりきベア／Kairiki bear</div><div class="handle">@kairikibear</div></div></div><div class="desc-wrap"><div class="desc">Kairiki bear Official YouTube Channel
+ボカロP「かいりきベア」のYouTube公式チャンネルです。
+このチャンネルに登録されている動画はかいりきベア本人がア­ップをしている公式動画です。</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@kairikibear" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">21位</span><div class="no">No.020</div></div><div class="subs"><span>登録者</span> 95.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/9BWhdxOFyeJP93BtqDtjH4OD_Z76QXfVhNtb3AxIkT7aheYgozAsJrrP-mLugEXlHvofrUqY=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;s&lt;/div&gt;'"><div class="profile-info"><div class="name">syudou</div><div class="handle">@syudou_official</div></div></div><div class="desc-wrap"><div class="desc">シンガーソングライター/ボカロP</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@syudou_official" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">22位</span><div class="no">No.400</div></div><div class="subs"><span>登録者</span> 90.4万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/nmwrEES9Z8SYGTJUCZhKxG7WDB6cdpZAuvbmx7CRwveItXZx5vsbWPdtqr8jLdjUV9Kei5I3Yw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;須&lt;/div&gt;'"><div class="profile-info"><div class="name">須田景凪 バルーン</div><div class="handle">@keinasudaballoon</div></div></div><div class="desc-wrap"><div class="desc">須田景凪／バルーン
+SudaKeina／Balloon</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@keinasudaballoon" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">23位</span><div class="no">No.210</div></div><div class="subs"><span>登録者</span> 89.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/nEj2MxnWsNQITxcPQXCqqc0ws2Q_kuU4N4J7aQUyAabNVJO2G1hrK1V0ZVg3_dn5wIBBGfddKA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ぬ&lt;/div&gt;'"><div class="profile-info"><div class="name">ぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬ</div><div class="handle">@n_u</div></div></div><div class="desc-wrap"><div class="desc">ぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬぬ</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@n_u" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">24位</span><div class="no">No.401</div></div><div class="subs"><span>登録者</span> 83.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/_eYtwdCWGM5uOHGx3lh6jqa8EwbAc052t07NoVFG0FHPw2jYRIP_WcJmEEEpYP6tp1fUmJ3eAg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;神&lt;/div&gt;'"><div class="profile-info"><div class="name">神山羊 / Yoh Kamiyama</div><div class="handle">@yoh_kamiyama</div></div></div><div class="desc-wrap"><div class="desc">神山羊 - Yoh Kamiyama OFFICIAL CHANNEL
+
+a.k.a uki3/ewe 
+
+mail ： organicartifacts@gmail.com</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@yoh_kamiyama" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">25位</span><div class="no">No.581</div></div><div class="subs"><span>登録者</span> 78.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/zJ4-hqN9b-4YjFXz8r7eECwcbOEvW4sKqaMvTFI6j1DRmN7jGbTa3JCaxhFJj6rBP5sYdXWY=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;A&lt;/div&gt;'"><div class="profile-info"><div class="name">Azari</div><div class="handle">@xxxazari</div></div></div><div class="desc-wrap"><div class="desc">㔴</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@xxxazari" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">26位</span><div class="no">No.021</div></div><div class="subs"><span>登録者</span> 77.4万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/efENO6XeueZ_hdafajfUU-UwC0AAE5hqS22xo0SFe_Kf6HN7T1uHdChJphqP5srCbaTTDTdkDA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;す&lt;/div&gt;'"><div class="profile-info"><div class="name">すりぃ</div><div class="handle">@THREEE_0303</div></div></div><div class="desc-wrap"><div class="desc">音楽やってます。歌ったりもします。
+次のライブ: ワンマン「THREEE CHEERS FOR THREEE vol.4」2027年3月3日 Zepp Shinjuku</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@threee_0303" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">27位</span><div class="no">No.191</div></div><div class="subs"><span>登録者</span> 75万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/dnxSGMxBYt9HZkDpcQLycOZXKjveL1AhcQ2FyXr0xiT6UlL-yFQlc1rEsslXVKa-botR41Bc=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;G&lt;/div&gt;'"><div class="profile-info"><div class="name">Giga</div><div class="handle">@gigavideos</div></div></div><div class="desc-wrap"><div class="desc">Giga Official  YouTube Channel</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@gigavideos" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">28位</span><div class="no">No.299</div></div><div class="subs"><span>登録者</span> 70.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/-e1i9jGSq7vXHPyejWME0R3HzBiIdgeFIMVxycnkjL3C0fiowiyDzP41k4Bak0E-F2xBfmRcSw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;サ&lt;/div&gt;'"><div class="profile-info"><div class="name">サツキ</div><div class="handle">@32ki_may</div></div></div><div class="desc-wrap"><div class="desc">VOCALOIDと音楽 / Music with VOCALOID</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@32ki_may" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">29位</span><div class="no">No.192</div></div><div class="subs"><span>登録者</span> 67.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_l4OX9vLQEk_TYhJhkefP5QVN38gYAsC0RW7tjXR2ayJn0=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;M&lt;/div&gt;'"><div class="profile-info"><div class="name">MIMI</div><div class="handle">@mimi...official</div></div></div><div class="desc-wrap"><div class="desc">Mail : mimi_3mi@yahoo.co.jp
+
+YouTubeアイコン ：aoさん @aokarimero
+
+Twitterアイコン : おいしいさめさん @sutera_sea
+
+ニコ動アイコン : しまざきジョゼさん  @joze_phine_</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@mimi...official" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">30位</span><div class="no">No.298</div></div><div class="subs"><span>登録者</span> 66.8万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/KINmNfymDH66pXWkl2w84w0-iLuVUVKVyha-3Udc4IwialSMjVYChIQs9nzM_3FQDKgIGFp3=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;雨&lt;/div&gt;'"><div class="profile-info"><div class="name">雨良 Amala</div><div class="handle">@amaamala_</div></div></div><a class="go" href="https://www.youtube.com/@amaamala_" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">31位</span><div class="no">No.380</div></div><div class="subs"><span>登録者</span> 65.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_nv5x_hqqUyafoDH8TUHzUtSBDMChSsHKedM4Q9Ga5U=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;N&lt;/div&gt;'"><div class="profile-info"><div class="name">Neru OFFICIAL</div><div class="handle">@neruofficial</div></div></div><div class="desc-wrap"><div class="desc">X(Twitter) / https://x.com/neru_sleep
+Instagram / https://www.instagram.com/neru_sleep/
+Tiktok / https://www.tiktok.com/@neru_sleep_official
+NicoNico  / https://www.nicovideo.jp/user/112798
+
+Business / info@neru-official.com
+
+楽曲利用のガイドラインは下記URLをご参照下さい。
+https://www.neru-official.com</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@neruofficial" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">32位</span><div class="no">No.154</div></div><div class="subs"><span>登録者</span> 64.5万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/Uco8Y9qFADwbjV5OQFcxT50yeq7S6gmlE-oy3hXlLSadHtAvb8hJn5sDV3Zj14PgsrFT8bf2=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;j&lt;/div&gt;'"><div class="profile-info"><div class="name">john / TOOBOE</div><div class="handle">@tooboe_john</div></div></div><div class="desc-wrap"><div class="desc">音楽クリエイター「john」による、作詞/作曲/編曲/歌唱/イラスト/映像を始めとした様々なクリエイティブ活動を手がけるソロプロジェクト「TOOBOE」。特徴的な声とキャッチーで癖になる楽曲で、現代の音楽におけるネットシーンとJ-Popを横断的に行き来し表現するマルチアーティスト。</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@tooboe_john" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">33位</span><div class="no">No.318</div></div><div class="subs"><span>登録者</span> 61.6万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/cbflMPUzGTtoaeRmVHA1Mhxcu3i6oOeVoH2_9VjLlIQn8uL1hgkf29OR_4jK0if5xUoXTKj08Q=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ユ&lt;/div&gt;'"><div class="profile-info"><div class="name">ユリイ・カノン / 月詠み Official</div><div class="handle">@yurrycanon</div></div></div><div class="desc-wrap"><div class="desc">ユリイ・カノン / 月詠み Official
+
+■ユリイ・カノン
+2016年から活動を開始したボカロP。
+代表曲「だれかの心臓になれたなら」は、2025年開催のMUSIC AWARDS JAPAN「Best Vocaloid Culture Song」部門エントリー作品に選出された。
+2025年9月、「YURRY CANON」名義でシンガーソングライターとしての活動もスタート。
+
+■月詠み
+2020年10月に発足した、音楽家・文筆家のユリイ・カノンが主宰するプロジェクト「月詠み（つくよみ）」。 
+作品ごとに異なるクリエイターたちと「物語」と「音楽」を展開する。
+物語、楽曲、歌詞のそれぞれの紐付きを考察することにより、より深く月詠みの世界を体感することができる。
+
+
+Yurry Canon / Tsukuyomi Official
+
+■Yurry Canon
+A Vocaloid producer active since 2016.
+Their representative song “I want to be your heart” was selected as an entry for the “Best Vocaloid Culture Song” category at the 2025 MUSIC AWARDS JAPAN.
+In September 2025, they also began activities as a singer-songwriter under the name “YURRY CANON”.
+
+■Tsukuyomi
+Tsukuyomi is a project founded in October 2020 and led by musician and writer Yurry Canon.
+It develops “stories” and “music” with different creators for each work.
+By examining the connections between the story, music, and lyrics, one can experience the world of Tsukuyomi more deeply.</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@yurrycanon" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">34位</span><div class="no">No.426</div></div><div class="subs"><span>登録者</span> 61.6万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_nTcEFp3yPVmvsfVlz7wxlwQSb8C7MBctU6RRG3GM3H7A=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;4&lt;/div&gt;'"><div class="profile-info"><div class="name">40meterP</div><div class="handle">@40mp</div></div></div><a class="go" href="https://www.youtube.com/@40mp" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">35位</span><div class="no">No.219</div></div><div class="subs"><span>登録者</span> 60.8万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_ktXiYSE6ThDxq-1TY81PDLMY9UA_3d1p_cQBwzexrjHg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;C&lt;/div&gt;'"><div class="profile-info"><div class="name">Chinozo</div><div class="handle">@chinozo_</div></div></div><div class="desc-wrap"><div class="desc">Chinozo Official Youtube Channel</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@chinozo_" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">36位</span><div class="no">No.582</div></div><div class="subs"><span>登録者</span> 60.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/1832QhCRpFkjex8Vy7oWqs2ZOt_hwcuXq0ZLGZFHSLMOmc2oHgEtce89M0ylf5oaKuFkmzKYKjs=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ゆ&lt;/div&gt;'"><div class="profile-info"><div class="name">ゆっくりK</div><div class="handle">@ゆっくりk</div></div></div><div class="desc-wrap"><div class="desc">やりたいことをやる。ただそれだけ！
+
+ゆっくり茶番/音MAD/ボカロP/ボイロ/歌ってみた/イラスト/作詞・作曲/モデリング/コスプレなどしてます。
+
+【アイコン描いた人】
+Youtubeアイコンイラスト：ゆっくりK
+Xアイコンイラスト：そる
+
+■YouTube、X、Tiktok以外では「ゆっくりK」で活動していないので、偽物(なりすまし)にご注意ください。
+(上記３つについても下記のアカウント以外は運用していません。)
+・Youtube：@ゆっくりK(ゆっくりK) / @yukkuri__K_sabu(ゆっくりKの生声) / @Kさん_V(Kさん【Vの姿】)
+・X：yukkuri__K(ゆっくりK) / yukkuri__K_rt(ゆっくりK イラストリポスト)
+・Tiktok：yukkuri__k_tiktok(ゆっくりK)
+
+■Discord,インスタ,LINEのオープンチャット,その他SNSなど、やっていませんので全て偽物(なりすまし)です。
+また、基本私はコメントはしませんので、他の方の動画のコメント欄やライブで見かけた場合は偽物(なりすまし)です。
+YoutubeとXでも名前の横に「チェックマーク」がついてない者も"偽物(なりすまし)"です。
+私のアイコンを使用しないでください。
+--------------------------------------------
+●お問い合わせ＆仕事依頼●
+buber_info@blueoceanmedia.jp
+
+●ファンレターやプレゼントはこちらまで●
+〒 104-0032 東京都中央区八丁堀二丁目25番10号 三信八丁堀ビル5F
+株式会社ブルーオーシャン ゆっくりK宛
+所属事務所：Buber
+--------------------------------------------
+【チャンネルの歴史】
+・初投稿2016年7月21日 - チャンネル登録者数 0人 (非公開動画含め) 
+・50人 2016年9月30日
+・1万人 2016年12月20日
+・10万人 2019年3月27日
+・20万人 2021年10月08日
+・30万人 2022年6月24日
+・40万人 2023年8月5日
+・50万人 2024年10月14日
+・60万人 2026年8月13日</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@ゆっくりk" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">37位</span><div class="no">No.501</div></div><div class="subs"><span>登録者</span> 58.5万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/O1BePBrTB2BiY-0OU0XyEnzom78gcLQ7CGUxSbtHDNYnvuljTS7IWzEmbsukEaoHLkuBIJgY6w=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;c&lt;/div&gt;'"><div class="profile-info"><div class="name">cosMo@暴走P</div><div class="handle">@cosmobsp</div></div></div><div class="desc-wrap"><div class="desc">cosMo＠暴走P YouTubeチャンネル
+2007年からネット上で作曲活動を行うボカロ・音ゲー系音楽クリエイター
+代表作は「初音ミクの消失」「マシンガンポエムドール」「ヤミナベ!!!!」など
+
+website  : https://chemsys.cc
+ニコニコ動画： http://www.nicovideo.jp/mylist/3335347
+X(旧Twitter)：https://twitter.com/cosmobsp</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@cosmobsp" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">38位</span><div class="no">No.145</div></div><div class="subs"><span>登録者</span> 57.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/oCNHeMeORmd9NsvXP0AnUjVvJ1a2icI_LNSa4QyyHNDU8fceXPvAzUqHL3qKLK5ZZudPqmhd1Q=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;Y&lt;/div&gt;'"><div class="profile-info"><div class="name">Yukopi</div><div class="handle">@yukopi_</div></div></div><a class="go" href="https://www.youtube.com/@yukopi_" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">39位</span><div class="no">No.170</div></div><div class="subs"><span>登録者</span> 55.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/9nrcAuyxsrtxz25eJJxqwD7U1pj9gGscFPUQ0MunLbPkGScj-HQl8R-KikcjaqaO9PSO-EvN=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;柊&lt;/div&gt;'"><div class="profile-info"><div class="name">柊マグネタイト</div><div class="handle">@hiiragi_magne</div></div></div><div class="desc-wrap"><div class="desc">音楽を作っています。
+X（Twitter）：@hiiragi_magne
+
+連絡先：maag.hiiragi＠gmail.com</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@hiiragi_magne" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">40位</span><div class="no">No.202</div></div><div class="subs"><span>登録者</span> 55.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_n_JkbjC3Kf27tQspQVeB_x-jFMC2zsmw-Y2a3j735I-1A=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;s&lt;/div&gt;'"><div class="profile-info"><div class="name">sasakure. UK</div><div class="handle">@sasakureuk0211</div></div></div><div class="desc-wrap"><div class="desc">sasakure.UK、有形ランペイジの制作楽曲・MVを公開しています。
+
+
+▼sasakure.UK 公式twitter
+https://twitter.com/sasakure__UK
+
+▼有形ランペイジ 公式twitter
+https://twitter.com/UKRampage_info
+
+
+
+◇ササクレイション　公式ページ
+https://www.sasakuration.com/</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@sasakureuk0211" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">41位</span><div class="no">No.301</div></div><div class="subs"><span>登録者</span> 55.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/J7w-k55VZdfqsLLwb0whm-DwvMBCF6uRHHj3Q--st5ScKHh6JuRuEFBl2F6vw0Ftt0Jsm_3eJg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;な&lt;/div&gt;'"><div class="profile-info"><div class="name">なきそ</div><div class="handle">@nakiso</div></div></div><a class="go" href="https://www.youtube.com/@nakiso" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">42位</span><div class="no">No.247</div></div><div class="subs"><span>登録者</span> 54.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_k1EISkvMG77AQ5mS0cdtmWVbG9C8gVqBkY7N4IfSKG5bM=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;G&lt;/div&gt;'"><div class="profile-info"><div class="name">GYARI</div><div class="handle">@gyari</div></div></div><div class="desc-wrap"><div class="desc">GYARI（ココアシガレットP）と申します。音楽とか絵とか作ってます。
+twitter：https://twitter.com/GYARI_
+nico：https://www.nicovideo.jp/user/1653063
+website：https://gyari.com/
+
+----------
+▼GYARIが作るVTuber企画「VOMS Project」はじめました。
+Youtube：https://www.youtube.com/@VOMS_Project
+Twitter：https://twitter.com/VOMS_Project
+website：https://voms.net/
+#voms_project</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@gyari" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">43位</span><div class="no">No.292</div></div><div class="subs"><span>登録者</span> 52.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/J2DgpNVP979oGrzl3R4LKIp2MtEh970DaOszCSQzZGwsi6BoUIafYus2_Z5neXvNJfrSTvmolyM=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;r&lt;/div&gt;'"><div class="profile-info"><div class="name">ryo (supercell)</div><div class="handle">@spclryo2673</div></div></div><div class="desc-wrap"><div class="desc">supercellってのやってます。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@spclryo2673" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">44位</span><div class="no">No.345</div></div><div class="subs"><span>登録者</span> 51.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/XX00SNT282vxkf0UC0vZGonUCsZaXvfD4kqUwUnSoBpKNTJRSDYn047pdKa8ouKJ4XwhtFl0-cw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;れ&lt;/div&gt;'"><div class="profile-info"><div class="name">れるりり, rerulili</div><div class="handle">@rerulili</div></div></div><div class="desc-wrap"><div class="desc">ボカロPの「れるりり」によるYOUTUBE公式チャンネルです。
+ボカロってね、奥が深いんですよ。好きだなぁ。こういうの。
+ちなみにこのチャンネルではボカロ曲以外にも、面白そうな「何か」を投稿したいと思っています。
+パツキンでインボインボのチャンネーとラテキーをショットでションテンがイーハーな動画を作るのが最終目標です。
+また、楽曲提供・コラボ・お仕事の依頼はいつでもウェルカムです。どしどしご連絡くださいませ。
+
+※僕はもうエヴァには乗りたくありません。</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@rerulili" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">45位</span><div class="no">No.325</div></div><div class="subs"><span>登録者</span> 51万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/5q5SHFNc-Se1hz9R_l6gOmK08cwqVvdo2TKiNTw3zjhKcxebuna_CY2MrW-GUbE2Sfa1Dlrgf3s=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;カ&lt;/div&gt;'"><div class="profile-info"><div class="name">カンザキイオリ</div><div class="handle">@iorikanzaki</div></div></div><div class="desc-wrap"><div class="desc">＜プロフィール＞
+2014年1月、ボカロPデビュー。
+2017年8月、「命に嫌われている」を発表し大ヒット、2021年には歌い手・まふまふによって紅白歌合戦で披露された。
+2018年からは事務所に所属し、自身の活動と並行してバーチャルシンガー花譜のオリジナル楽曲全ての作詞作曲編曲を担当。
+2019年10月に発足したYouTube発のクリエイティブレーベル「KAMITSUBAKI STUDIO」に所属。
+
+2019年4月、1st Album「白紙」を発売。
+2020年2月、初の長編小説「獣」をEP「人生はコメディ」と共に発売。
+11月、小説「獣」に大幅な改稿改題を施し、「あの夏が飽和する。」として全国の書店で発売。
+2021年6月、セルフボーカルによる音楽活動を本格始動。
+7月には初のワンマンライブ「不器用な男」を開催。
+8月、2nd Album「不器用な男」を発売。
+
+そして、11月11日新作小説「親愛なるあなたへ」を河出書房新社より全国発売。
+2022年8月より「あの夏が飽和する。」が漫画家武富智先生により「月刊コミック電撃大王」にてコミック連載中。
+
+2023年3月、バーチャルシンガー花譜のワンマンライブ「不可解参（想）」にて事務所の卒業を発表。
+自身の中にある葛藤と向き合い、自らの力で創作するため自己プロデュースに挑むことを決意。
+
+2023年5月、2ndワンマンライブ「別れなど、少年少女に恐れなし」を開催。
+また同日をもってKAMITSUBAKI STUDIOを卒業し、新レーベル「IKIRU SHELF」設立を発表。
+今後は音楽活動や執筆活動など、ジャンルに捉われることなく創作に挑戦していく。
+
+＜CD&amp;GOODS＞
+https://kanzakiiori.booth.pm/
+
+＜DL/サブスク＞
+Digital Single「なぜ」
+https://linkco.re/TAqSNRhx</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@iorikanzaki" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">46位</span><div class="no">No.323</div></div><div class="subs"><span>登録者</span> 49.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/sVhMaJz9X65zCuKaMV_smVf1P7XSF0fw_gkli6C6sF2CEkxO7wIirXvXaCVKrEPgNm6UCydkUw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;み&lt;/div&gt;'"><div class="profile-info"><div class="name">みきとP mikitoP OFFICIAL</div><div class="handle">@mikitop</div></div></div><div class="desc-wrap"><div class="desc">ボカロP ／SongWriter
+VOCALOID Creator
+
+●mikitop.mail@gmail.com
+●YouTube http://u0u1.net/LTgv
+●NicoNico http://onl.sc/wd4xKwL
+●TikTok https://x.gd/vLO3g
+●BiliBili http://onl.sc/ZTvJKWE</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@mikitop" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">47位</span><div class="no">No.471</div></div><div class="subs"><span>登録者</span> 49.1万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_lYCu9irb1JyaSllIoYmsy5nI0Al23JD0WFa7lVO-slDA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;M&lt;/div&gt;'"><div class="profile-info"><div class="name">Mitchie M</div><div class="handle">@mitchiem</div></div></div><div class="desc-wrap"><div class="desc">Music producer, songwriter and arranger. Focused on VOCALOID works, including Hatsune Miku, mainly producing pop dance music. Specializes in human-like vocal tuning and memorable melodies.
+Subscribe for new releases and updates!!
+
+音楽プロデューサー／作詞作曲家・編曲家。初音ミクを含むボーカロイド楽曲を中心に、主にポップなダンスミュージックを制作。人間のように歌う調声と印象的なメロディの楽曲を得意とする。
+新作はチャンネル登録でチェック！！</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@mitchiem" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">48位</span><div class="no">No.204</div></div><div class="subs"><span>登録者</span> 46.8万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/O6WnXSRzIlRUFnjHiTlcEcOhcg3bkvU7bM1TSZR8jo-ZrcM0gaUkfvwv29fVsEF6Qs0B-iFFgw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ヒ&lt;/div&gt;'"><div class="profile-info"><div class="name">ヒトリエ / wowaka</div><div class="handle">@hitorie_jp</div></div></div><a class="go" href="https://www.youtube.com/@hitorie_jp" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">49位</span><div class="no">No.520</div></div><div class="subs"><span>登録者</span> 46.4万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_nKCZ5C8BjLEKOZ39yFxZ1gGUq95YFWOj0yoE9-8Tlyog=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ナ&lt;/div&gt;'"><div class="profile-info"><div class="name">ナユタン星人Official / NayutalieN</div><div class="handle">@officialnayutalien1318</div></div></div><div class="desc-wrap"><div class="desc">NayutalieN  music/illustration/movie/vocaloid creator.　帰ってきたナユタン星人です。曲をつくります。イラストや動画もやります。よろしくおねがいします。
+
+※There are a lot of videos uploaded on YouTube that are made very similar to the ones on this channel, but those are covers or fan dubs that I gave permission to upload and are NOT the original content. The original/official content is created by “Nayutalien” and are uploaded on this channel and this channel only. 
+
+※The music videos on this channel are made and styled very similarly, but this is intended to appeal the creator’s originality. The music videos are not intended to be easily reused, but to show the creator’s feeling toward each creation. They may look very similar or very overused/reused, but each and every piece is made differently and are separate individual content.</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@officialnayutalien1318" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">50位</span><div class="no">No.583</div></div><div class="subs"><span>登録者</span> 45.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_k_zScnz2nndQz90MXk-Q79USfxJFs_HFUkrA6WPaEEZQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ひ&lt;/div&gt;'"><div class="profile-info"><div class="name">ひとしずく×やま△ （Hitoshizuku_Yamasankakkei）</div><div class="handle">@hitoshizuku_yama</div></div></div><div class="desc-wrap"><div class="desc">ひとしずく×やま△ オフィシャルチャンネルです。
+(Hitoshizuku × Yama△’s official channel.)
+
+【ひとしずく×やま△ Official Website】
+https://hitoyamamusic.com/
+
+【Youtube 2nd Channel】
+https://youtube.com/channel/UCaFQGU865xTR96OFSnQzBdQ
+
+【ニコニコ動画】
+http://www.nicovideo.jp/mylist/8159174
+http://www.nicovideo.jp/mylist/16330281
+
+【Bilibili動画】
+https://space.bilibili.com/363544191
+
+【Twitter】
+ひとしずく：https://twitter.com/samorira9
+やま△        ：https://twitter.com/shoma1983
+鈴ノ助         : https://twitter.com/suzu3939
+とさお         : https://twitter.com/anarchylily
+VAVA           : https://twitter.com/vavajun</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@hitoshizuku_yama" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">51位</span><div class="no">No.115</div></div><div class="subs"><span>登録者</span> 43.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/eVZP5_oBMmBi4aYC27-DYxPyj9gLPtj3-R8XgyTy38m9TFZ6S4jzf69uXECyNRO89lDlBIvR=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;原&lt;/div&gt;'"><div class="profile-info"><div class="name">原口沙輔</div><div class="handle">@sasuke_haraguchi</div></div></div><a class="go" href="https://www.youtube.com/@sasuke_haraguchi" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">52位</span><div class="no">No.577</div></div><div class="subs"><span>登録者</span> 43.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/9WvI7-Na4UbulMHPpsnBsR1BChokSYjDgac76AWNg_1sGO5ZqwPCTs_kgYCpmKHRNh5qi4Qi=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;*&lt;/div&gt;'"><div class="profile-info"><div class="name">*Luna</div><div class="handle">@ast-luna</div></div></div><div class="desc-wrap"><div class="desc">好きなことを一生懸命やってます。
+ご連絡の際は必ずWebサイトのCONTACTページをご覧ください。
+https://www.ast-luna.com/</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@ast-luna" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">53位</span><div class="no">No.140</div></div><div class="subs"><span>登録者</span> 43.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_lAZr-96pKFyfz17VVKllJiXMR0eN89Wlqr2x-5GzBnKgci=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;傘&lt;/div&gt;'"><div class="profile-info"><div class="name">傘村トータ</div><div class="handle">@kasamuratota</div></div></div><div class="desc-wrap"><div class="desc">傘村トータです。音楽を作ってます。
+サブチャンネル→ https://www.youtube.com/channel/UCc2E5eLfrXTKZn-fhG6cz_w/
+Twitter→https://twitter.com/machiomiii
+ボカロ楽曲利用について→https://note.com/kasamuratota/n/n82aa588956a1
+お問い合わせ→info@live-lab.co.jp</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@kasamuratota" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">54位</span><div class="no">No.169</div></div><div class="subs"><span>登録者</span> 42.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_lUWCjX7JfPFaotAk88mhKr0ybzLQWgV5zf9UeEMsBY4A=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;柊&lt;/div&gt;'"><div class="profile-info"><div class="name">柊キライ</div><div class="handle">@kirai_iyaiya</div></div></div><div class="desc-wrap"><div class="desc">柊キライの曲が聴ける公式チャンネル。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@kirai_iyaiya" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">55位</span><div class="no">No.012</div></div><div class="subs"><span>登録者</span> 42.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_kxbXptF2AV8bSsYsVTe0vqdEnOCmu8PKhUt7fDX0Cmqss=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;w&lt;/div&gt;'"><div class="profile-info"><div class="name">wotaku</div><div class="handle">@wotaku</div></div></div><a class="go" href="https://www.youtube.com/@wotaku" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">56位</span><div class="no">No.213</div></div><div class="subs"><span>登録者</span> 41.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/KdLhJvPaM3pw_1ChK150IoJvfeJ1wnCxtTHonQYkADbzAWFDbjm6MnURjF9Bg7Wbusb9AWj4dA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;L&lt;/div&gt;'"><div class="profile-info"><div class="name">Lanndo / ぬゆり Official</div><div class="handle">@lanndonulutofficial</div></div></div><a class="go" href="https://www.youtube.com/@lanndonulutofficial" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">57位</span><div class="no">No.267</div></div><div class="subs"><span>登録者</span> 41.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_m18F4Nljabuf5UdreglOdqe0xQk4SMBFU7saQaoPbFddU=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;j&lt;/div&gt;'"><div class="profile-info"><div class="name">jon -YAKITORY</div><div class="handle">@jon-yakitory1142</div></div></div><div class="desc-wrap"><div class="desc">Twitter→@jon_408</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@jon-yakitory1142" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">58位</span><div class="no">No.248</div></div><div class="subs"><span>登録者</span> 40.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_kQblm-7z15PkKyBdGIvrJS8-WU_FrqSUQiw9ogzoBNCg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ア&lt;/div&gt;'"><div class="profile-info"><div class="name">アボガド6</div><div class="handle">@avogado6_official</div></div></div><div class="desc-wrap"><div class="desc">ニコニコ動画に投稿した動画を、無断転載対策でyoutubeにもあげています。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@avogado6_official" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">59位</span><div class="no">No.138</div></div><div class="subs"><span>登録者</span> 40.5万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/3ZWGksps8sFFt4bx_VRLzfuVS5-TEuGoelrKB_GA3n0wt2ilqYHBgms7Jx5QnpD8dpohbvF1=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;煮&lt;/div&gt;'"><div class="profile-info"><div class="name">煮ル果実 / NILFRUITS</div><div class="handle">@nilfruits</div></div></div><div class="desc-wrap"><div class="desc">VOCALOID composer, track maker
+I create music like fruit
+
+I'm aiming for a music genre called VOCALIMINAL</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@nilfruits" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">60位</span><div class="no">No.293</div></div><div class="subs"><span>登録者</span> 40.1万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/kh4kxMeU94Mm8BKrd5-T8WP64lalPyjpnaI-jDpxY2Iwe6IVgToeQ5HdzKqd-0vjmkkUMmsq=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;く&lt;/div&gt;'"><div class="profile-info"><div class="name">くじらofficial</div><div class="handle">@whaledontsleep_official</div></div></div><div class="desc-wrap"><div class="desc">作詞作曲編曲プロデュース | 純喫茶で話す |
+| info@whaledontsleep.tokyo |</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@whaledontsleep_official" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">61位</span><div class="no">No.527</div></div><div class="subs"><span>登録者</span> 38.1万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/g6qLtyCGMz0dsr1Ubc1LdhiouuBnl_57x9apY3yRrcTgD_51GmFflRGOfQX_h12CJg-67m4q5g=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;和&lt;/div&gt;'"><div class="profile-info"><div class="name">和田たけあき</div><div class="handle">@wadatakeaki</div></div></div><div class="desc-wrap"><div class="desc">お行儀よく生きています。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@wadatakeaki" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">62位</span><div class="no">No.454</div></div><div class="subs"><span>登録者</span> 36.1万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/0ALqrtkJDYUoXp2f2CRCwM4mIlyndU_SH-HaDVnRvcKHPHjNN9_eV3B-gzhVFrD0TxzUBev_Rg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;は&lt;/div&gt;'"><div class="profile-info"><div class="name">はろける・HALLO CEL</div><div class="handle">@hallocel1031</div></div></div><div class="desc-wrap"><div class="desc">HAPPY HALLOWEEN！
+
+mail
+harokeru1031@gmail.com
+scratchのeikokoroは、はろける本人です</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@hallocel1031" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">63位</span><div class="no">No.102</div></div><div class="subs"><span>登録者</span> 34.8万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/h_UC9edLKGbtNB_kePQGLRgK3DcrQ5SRtiRMmXc4b3wvWHRuipjFdmt3rq9DOUEU6TWjPOSe=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;羽&lt;/div&gt;'"><div class="profile-info"><div class="name">羽生まゐご / Maigo Hanyuu</div><div class="handle">@maigo_hanyuu</div></div></div><div class="desc-wrap"><div class="desc">Maigo Hanyuu official channel</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@maigo_hanyuu" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">64位</span><div class="no">No.188</div></div><div class="subs"><span>登録者</span> 34.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/EAZ0JM5axYI2Ych0PTZ-orpCwLXZ1M-YxTan2B1rGtz6NV0_jKOwgjrafzYCqwmkvzfDq8uOsA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;¿&lt;/div&gt;'"><div class="profile-info"><div class="name">¿?</div><div class="handle">@shimon0518</div></div></div><a class="go" href="https://www.youtube.com/@shimon0518" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">65位</span><div class="no">No.041</div></div><div class="subs"><span>登録者</span> 33.6万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/YGTuwRcsG6bHKe1CzY2i9OCrhdGZi2qpo8tLmFM79u1DME-Dt8okZ2pGxtkpndNrKKKFdmsb-ok=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ツ&lt;/div&gt;'"><div class="profile-info"><div class="name">ツミキ / NOMELON NOLEMON</div><div class="handle">@tsumiki_NOMELONNOLEMON</div></div></div><div class="desc-wrap"><div class="desc">tsumiki / NOMELON NOLEMON</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@tsumiki_nomelonnolemon" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">66位</span><div class="no">No.584</div></div><div class="subs"><span>登録者</span> 31.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_kziYH97ZLnFVHu2rjCHoZmM3I-mpFrKPqHw99_9Iis3w=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;水&lt;/div&gt;'"><div class="profile-info"><div class="name">水野あつ</div><div class="handle">@atsu361</div></div></div><div class="desc-wrap"><div class="desc">歌、作詞作曲</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@atsu361" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">67位</span><div class="no">No.511</div></div><div class="subs"><span>登録者</span> 31.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_lEq1Lz0el99ckOXDMo3gjxfsop37KqOELcAaxdRxocZQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;八&lt;/div&gt;'"><div class="profile-info"><div class="name">八王子P</div><div class="handle">@hachiojip</div></div></div><a class="go" href="https://www.youtube.com/@hachiojip" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">68位</span><div class="no">No.268</div></div><div class="subs"><span>登録者</span> 29.4万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_lNPJgmS20oHoctAKtqSI9ZOsKVEkS-_yDAz0j7f87VRA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;b&lt;/div&gt;'"><div class="profile-info"><div class="name">biz</div><div class="handle">@biz940</div></div></div><div class="desc-wrap"><div class="desc">音楽作ってます。
+Twitter→https://twitter.com/biz_nuko
+連絡先→biz.musicwork@gmail.com</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@biz940" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">69位</span><div class="no">No.035</div></div><div class="subs"><span>登録者</span> 28.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/DoOc1VSDlzxv7kRuQtacW55CXK7kzmHtx00ha1YAkFXyM42EzLMYoBsBPd8H-3YGDggIkNCk3w=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;T&lt;/div&gt;'"><div class="profile-info"><div class="name">Tokyo Manaka</div><div class="handle">@tokyomanaka</div></div></div><div class="desc-wrap"><div class="desc">"Tokyo Late Night Pop"
+Music Producer / Vocaloid Producer</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@tokyomanaka" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">70位</span><div class="no">No.198</div></div><div class="subs"><span>登録者</span> 28.1万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/vhSwD0i8J91ODmU5mPAkrRn-yjD43RUU7mAUvRDjn8ObAZZ53SQL4dCEysj5Vhv2HSmmA03w=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;は&lt;/div&gt;'"><div class="profile-info"><div class="name">はるまきごはん / Harumaki Gohan Official</div><div class="handle">@harumakigohan</div></div></div><div class="desc-wrap"><div class="desc">ボカロP　🍚Music / Illustration / Animation 作ります</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@harumakigohan" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">71位</span><div class="no">No.179</div></div><div class="subs"><span>登録者</span> 27.8万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_ksXwZkRPPLzrjwmQLH85EEBqNrMe5UdBE5utPUeOlCtyM=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;G&lt;/div&gt;'"><div class="profile-info"><div class="name">Guiano</div><div class="handle">@guiano</div></div></div><div class="desc-wrap"><div class="desc">Guianoです、ご連絡はこちらまでよろしくお願いいたします。guiano.info@gmail.com</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@guiano" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">72位</span><div class="no">No.262</div></div><div class="subs"><span>登録者</span> 27.5万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_n2qMwW_iP1H5dZKQRR_Td_xcrBH-bXfvrgCEeUNsPqPQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;て&lt;/div&gt;'"><div class="profile-info"><div class="name">てにをは</div><div class="handle">@teniwoha_official</div></div></div><div class="desc-wrap"><div class="desc">てにをはOfficial Channel(The official YouTube home of teniwoha)
+
+音楽を作っています。時々小説も書きます。（I am a musician and sometimes a novelist.)
+
+『てにをは』の作品　ー list ー
+・音楽作品
+2013年　1stアルバム　女学生探偵ロック
+2014年　2ndアルバム　モノノケミステリヰ
+2016年　3rdアルバム　女学生探偵物語
+2021年　4thアルバム　NO BOY
+
+・書籍
+また殺されてしまったのですね、探偵様
+女学生探偵シリーズ
+ひゅうおどろ
+モノノケミステリヰ
+撃鉄の心臓
+etc</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@teniwoha_official" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">73位</span><div class="no">No.309</div></div><div class="subs"><span>登録者</span> 25.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_m_dH1KTBaO4fwK1NM4n5BO0piR6lHXjrjzg2lebdTFMQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;家&lt;/div&gt;'"><div class="profile-info"><div class="name">家の裏でマンボウが死んでるP / manbo-p</div><div class="handle">@manbo-p</div></div></div><div class="desc-wrap"><div class="desc">音楽ユニット「家の裏でマンボウが死んでるP」のチャンネルです！
+ヘンテコな曲を沢山作っていきますのでよろしくお願いします！
+
+
+プロフィール
+
+家の裏でマンボウが死んでるP（海外向け名義：manbo-p）
+作詞・作曲・脚本を担当するタカハシヨウと、その実の姉でありイラストを担当する竜宮ツカサの2名からなるクリエイターユニット。
+独創的な世界観とその奥に込められたメッセージ性が評価され、2012年にビクターSPEEDSTAR RECORDSからメジャーデビュー。
+現在までに3枚のアルバムを発表している他、自主制作盤の制作も継続的に行なっている。
+
+音楽の他に、原作・タカハシ/作画・竜宮という形で漫画「浮かれバケモノの朗らかな破綻」を連載、
+ライトノベル「クワガタにチョップしたらタイムスリップした」、「人間の分際で悩むな」を出版するなど、多分野で作品を発表している。
+
+現在はビクターを退所し、フリーに。
+
+
+各楽曲はCDの他サブスクリプションサービスでも配信中！
+spotify：https://open.spotify.com/artist/3TZxC7P7rKaeZJarREQslW
+apple music：https://music.apple.com/jp/artist/%E5%AE%B6%E3%81%AE%E8%A3%8F%E3%81%A7%E3%83%9E%E3%83%B3%E3%83%9C%E3%82%A6%E3%81%8C%E6%AD%BB%E3%82%93%E3%81%A7%E3%82%8Bp/399362402
+
+
+
+profile
+
+manbo-p, Japanese musician, vocaloid producer.
+member : Yoh Takahashi(music) and Tsukasa Ryugu(illustration)
+
+instagram for people from different countries.
+https://www.instagram.com/manbop_takahashi/
+
+spotify：https://open.spotify.com/artist/3TZxC7P7rKaeZJarREQslW
+apple music：https://music.apple.com/jp/artist/%E5</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@manbo-p" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">74位</span><div class="no">No.113</div></div><div class="subs"><span>登録者</span> 25.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/CZtW-oK2veau2292eJbsHGae8r8xZFOh1fv41hBy1s-Htf0S-_bXPsPTKO0MALPVEio-cVUNew=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;S&lt;/div&gt;'"><div class="profile-info"><div class="name">SLAVE.V-V-R</div><div class="handle">@SLAVE.V-V-R</div></div></div><div class="desc-wrap"><div class="desc">代表作:『んっあっあっ。』『私の恋はヘルファイア』『LaVI-Bavellabion』(魔法少女ノ魔女裁判 主題歌)</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@slave.v-v-r" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">75位</span><div class="no">No.218</div></div><div class="subs"><span>登録者</span> 25.1万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/S-dxqklNd-8szhQE28w-T22U-c386gv5-ugE4Es9FH6QunV1k87rt16arzfDwfHGt0yVCfavHqY=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;r&lt;/div&gt;'"><div class="profile-info"><div class="name">r-906</div><div class="handle">@r-906</div></div></div><div class="desc-wrap"><div class="desc">Musician with Vocal Synthesizers.</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@r-906" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">76位</span><div class="no">No.052</div></div><div class="subs"><span>登録者</span> 24.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_kencldzb9Te4TBiJWUbYmMnwPBIjt1xrq20CneV3p37Q=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;じ&lt;/div&gt;'"><div class="profile-info"><div class="name">じょるじん</div><div class="handle">@joruzin</div></div></div><div class="desc-wrap"><div class="desc">童話や神話、逸話などを黒く染めて曲にします。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@joruzin" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">77位</span><div class="no">No.260</div></div><div class="subs"><span>登録者</span> 24.8万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_kT-PWFudbTD5AVw7Z8hfAHatQH-ZfVg0PWJw1Raqjdpw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ㅤ&lt;/div&gt;'"><div class="profile-info"><div class="name">ㅤ</div><div class="handle">@_..</div></div></div><a class="go" href="https://www.youtube.com/@_.." target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">78位</span><div class="no">No.587</div></div><div class="subs"><span>登録者</span> 24.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/diQvUPoJ8ZL-DuZmELEzZIzFeqPJVmO5uDXdkNeX2mRUNCR0CyBUpRBtw8NzTiotUrlhmZIY=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;大&lt;/div&gt;'"><div class="profile-info"><div class="name">大漠波新</div><div class="handle">@daibakuhasin</div></div></div><div class="desc-wrap"><div class="desc">ボカロPです</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@daibakuhasin" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">79位</span><div class="no">No.175</div></div><div class="subs"><span>登録者</span> 23.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/mceiXpRRQH2lOcHus_sjjIWfbF6NElQjz4pxLjJ5NarXgvFndPsC2ss-ahKf9NwFA1MbtB-ZnA=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;春&lt;/div&gt;'"><div class="profile-info"><div class="name">春野</div><div class="handle">@harunoiswhoo</div></div></div><div class="desc-wrap"><div class="desc">Haruno
+
+Japanese Songwriter</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@harunoiswhoo" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">80位</span><div class="no">No.363</div></div><div class="subs"><span>登録者</span> 23.8万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/KYYOR_OB0ZTZB4RCT9JZoqIl-i7sE7ei-o4mouljVRA5WJpKGYw5ZJ-N_WQkw3XJJXzmebJQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;鬱&lt;/div&gt;'"><div class="profile-info"><div class="name">鬱P / Utsu-P</div><div class="handle">@utsupofficial</div></div></div><div class="desc-wrap"><div class="desc">Extreme Vocaloid Composer</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@utsupofficial" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">81位</span><div class="no">No.424</div></div><div class="subs"><span>登録者</span> 23.5万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/w7RNfmFnGK38JVqXG8xoM20MQn4ZYf4JmExWJIrnQc1NNSRDWLxou910eNp3jU6QSAV0oN0L0w=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;大&lt;/div&gt;'"><div class="profile-info"><div class="name">大沼パセリ</div><div class="handle">@parsleyonuma</div></div></div><div class="desc-wrap"><div class="desc">曲を作る。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@parsleyonuma" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">82位</span><div class="no">No.495</div></div><div class="subs"><span>登録者</span> 23.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_nM4Qr1YJYrUFW3XhS0-P3K46Xu_qdj_Mccms3aSrvh0g=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;キ&lt;/div&gt;'"><div class="profile-info"><div class="name">キノシタ/kinoshita</div><div class="handle">@k1n0shita</div></div></div><a class="go" href="https://www.youtube.com/@k1n0shita" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">83位</span><div class="no">No.291</div></div><div class="subs"><span>登録者</span> 23.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_n5DxOs6SkixeQGaxChFnXBtsUnBWqnhl_cPlfALUdQMg=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;じ&lt;/div&gt;'"><div class="profile-info"><div class="name">じん OFFICIAL YOUTUBE CHANNEL</div><div class="handle">@officialyoutubechannel163</div></div></div><div class="desc-wrap"><div class="desc">音楽・小説・脚本などを手掛けるクリエイター「じん」のOFFICIAL YOUTUBE CHANNELです。
+2021/2/17
+皆様のおかげで10周年を迎えることができました。
+これからも変わらぬ応援、よろしくお願いいたします。
+
+=======================================
+
+ここを始まりにします。
+最高の景色をお見せいたしますので、
+ご期待ください。
+
+　　　　　　　　　　　　　　------------じん</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@officialyoutubechannel163" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">84位</span><div class="no">No.585</div></div><div class="subs"><span>登録者</span> 21.8万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_lQvzesK_rCgge4TX-8NkBX3w89JoAeUizkDBL6STvsjS8=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;h&lt;/div&gt;'"><div class="profile-info"><div class="name">halyosy</div><div class="handle">@halyosy</div></div></div><div class="desc-wrap"><div class="desc">Official youtube channel of musician "halyosy" [音楽家halyosyの公式youtubeチャンネル]
+Hello :D みなさん、いつも動画をみてくれてありがとう！halyosy(はるよし)です。
+
+字幕を書いてくれた方に感謝します。「審査中」となっている字幕は全て「公開」にしました。（実は最近まで私は、いくつかの字幕の存在を知りませんでした。気づくのが遅くなってごめんなさい）
+
+これからも、どうぞよろしくお願い致します！</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@halyosy" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">85位</span><div class="no">No.211</div></div><div class="subs"><span>登録者</span> 21.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/yaMREhYiLc8enrn3AqUkjoSZII8T3TeWWpN5AT9N8vh4s9DEldP3Z93eUZngv7Y9PpJNh2yjQw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;マ&lt;/div&gt;'"><div class="profile-info"><div class="name">マサラダ</div><div class="handle">@masaradasarada</div></div></div><div class="desc-wrap"><div class="desc">たまに曲を作ります。
+連絡先→cooperativesociality@gmail.com
+
+字幕提供してくれる人いつもありがとう。クレジット希望する場合は字幕内に記載してください。</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@masaradasarada" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">86位</span><div class="no">No.360</div></div><div class="subs"><span>登録者</span> 21.4万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/IZCBC4MS0NhhCoBEsIsoDj5hZ9-i60Z3CcBLrwRbtgojo89L2pnr7HVNbHJIdsSz1RrlOj9LmbQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ぺ&lt;/div&gt;'"><div class="profile-info"><div class="name">ぺぽよ⋆PEPOYO</div><div class="handle">@pepoyoppy</div></div></div><div class="desc-wrap"><div class="desc">ぺぽよです。TDMerのDTMerです。曲を作ったり歌ったり絵を描いたりします。たまに配信もします。マスコット人外が好きです。
+
+過激な作品が多いので、苦手な方はユーザー非表示等の自衛を各自でお願いします。
+また、ぺぽよの作品はフィクションであり、
+実在の人物•団体•事件とは一切関係ありません。過激な思想や行動を推奨するものではありません。
+
+楽曲の使用やFAなどに関しては、リンクの一番上にある二次創作ガイドラインを必ず読んでください。
+字幕は担当の方　mailto:kesera.rhythm.04@gmail.com
+にお願いしております。
+
+お仕事のご相談（個人依頼停止中）→ pepoyoppy@gmail.com</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@pepoyoppy" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">87位</span><div class="no">No.231</div></div><div class="subs"><span>登録者</span> 20.4万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/3NHnVj3AAMgIpGqQmxmma3OwOxdosyxbuMujUZbYoqfFHXxYQPAO0Ip3g4Ch23ZPo22Ju_bBfw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;R&lt;/div&gt;'"><div class="profile-info"><div class="name">R Sound Design</div><div class="handle">@rsounddesign</div></div></div><div class="desc-wrap"><div class="desc">Musician/外科専門医
+HP(contact)：https://r-sd.net/</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@rsounddesign" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">88位</span><div class="no">No.157</div></div><div class="subs"><span>登録者</span> 19.6万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_nRORTNs1w7sil50rXOqi2L4rBwiyrF7ZwFAvy3mDM=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;全&lt;/div&gt;'"><div class="profile-info"><div class="name">全てあなたの所為です。</div><div class="handle">@subeteanatanoseidesu</div></div></div><div class="desc-wrap"><div class="desc">このアカウントのもの以外は無断転載です。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@subeteanatanoseidesu" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">89位</span><div class="no">No.496</div></div><div class="subs"><span>登録者</span> 19.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/Wk2CVGqoxiXyxrD77e1DhifTv55EWV2kHVPA2WTi-c4Pubq79yW5A7Yd5QEu4y3D0RE9F48CXPw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;A&lt;/div&gt;'"><div class="profile-info"><div class="name">Atena</div><div class="handle">@atena_fumei</div></div></div><div class="desc-wrap"><div class="desc">vocaloid producer, animator, game creator</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@atena_fumei" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">90位</span><div class="no">No.297</div></div><div class="subs"><span>登録者</span> 19.2万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/e6hBXUk-VjGT4mGdgsYQLg5Mc39RPmOEJn7Ej7v3h7I5hqZpwZ-MKUyBEzg8PbAQVuUlQ0Ul1g=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ル&lt;/div&gt;'"><div class="profile-info"><div class="name">ルシノ / rusino</div><div class="handle">@rusino777</div></div></div><div class="desc-wrap"><div class="desc">貴ガス的ボカロP
+
+楽曲のカバー・リミックスに関して
+・楽曲のカバー・リミックスをYouTubeやニコニコ動画等の動画配信サービスに投稿することは可能です
+・楽曲のカバー・リミックスを音楽ストリーミングサービス（Spotifyなど）で配信することはいかなる理由であっても許可しません
+・サンプリングは禁止です（明白な著作権侵害）
+・当然ながら、楽曲の無断転載や無断配信は許されません
+
+ご連絡はメールアドレス（icyeast777@gmail.com）からのみお願いいたします。ご協力よろしくお願いします。</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@rusino777" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">91位</span><div class="no">No.476</div></div><div class="subs"><span>登録者</span> 19万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_lIbtzxhRZdlIN1EjD52nbqc4ja5sRMo1kmwqjHXR8FQ3U=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;D&lt;/div&gt;'"><div class="profile-info"><div class="name">DIVELA / Official</div><div class="handle">@divela</div></div></div><div class="desc-wrap"><div class="desc">ボカロPはじめました。</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@divela" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">92位</span><div class="no">No.177</div></div><div class="subs"><span>登録者</span> 18.9万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/zAOk2Ifdj4GRb3Wwrk63C3_xmhTlDgi4O9Do52EPElM0Zlr4Cdc0I_MRypW_xtI5K0LarPn1=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;内&lt;/div&gt;'"><div class="profile-info"><div class="name">内緒のピアス</div><div class="handle">@naishonopiasu</div></div></div><div class="desc-wrap"><div class="desc">Naisho no Pierced Earrings</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@naishonopiasu" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">93位</span><div class="no">No.550</div></div><div class="subs"><span>登録者</span> 18.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_nyO4DSoR1cNnMq0_8mYWzJk0KITbwPVKr_jjXuyVWvxQ=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ガ&lt;/div&gt;'"><div class="profile-info"><div class="name">ガルナ(オワタP)</div><div class="handle">@garunan</div></div></div><div class="desc-wrap"><div class="desc">ガルナ(オワタP)の音楽専用のYouTubeチャンネルです。
+
+🍅公式Webサイト/がるなん.com
+https://garunan.com/</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@garunan" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">94位</span><div class="no">No.209</div></div><div class="subs"><span>登録者</span> 18.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/Fsrzj4ixZ0Z-X6pwVeXj1JL15zcQAY4a7DVA1Hl3hkP3ermkE5xHTcwOygHLb5hf8w9RAqUu=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;栗&lt;/div&gt;'"><div class="profile-info"><div class="name">栗山夕璃</div><div class="handle">@beeshop.kuriyamayuri</div></div></div><div class="desc-wrap"><div class="desc">▼栗山夕璃 / Yuri Kuriyama
+HP：http://kuriyamayuri.com/
+Instagram：https://www.instagram.com/gogomasuke/
+X：https://x.com/KuriyamaYuri88
+Beeshop：http://hachiyananashi.booth.pm</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@beeshop.kuriyamayuri" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">95位</span><div class="no">No.147</div></div><div class="subs"><span>登録者</span> 18万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/R8v3UF2gh-8PczJzkbWgTyc-32wlgjf8KE7ZwMNkTXniRpvFTpsIgSGGklexOBdI0mwAe7TC3g=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;吉&lt;/div&gt;'"><div class="profile-info"><div class="name">吉田夜世</div><div class="handle">@yaseimusic</div></div></div><div class="desc-wrap"><div class="desc">ボカロP 音楽とインターネットが好き
+ご依頼等:yasson440@gmail.com</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@yaseimusic" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">96位</span><div class="no">No.552</div></div><div class="subs"><span>登録者</span> 18万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_l9DnBz6HZDr652tDwaqZORecZYKwGoW8Toysgik7Qn3w=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;A&lt;/div&gt;'"><div class="profile-info"><div class="name">Aqu3ra</div><div class="handle">@aqu3ra_music</div></div></div><div class="desc-wrap"><div class="desc">aqu3ra/あくえら</div><button class="btn-more" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@aqu3ra_music" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">97位</span><div class="no">No.498</div></div><div class="subs"><span>登録者</span> 17.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/AywAQ_BkNTVENjJ-oYdCnf6aY6LXu24OklLK-H1GLckdWEmgZv5HOOf0uHz9i2vxF3-18WIUnw=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ナ&lt;/div&gt;'"><div class="profile-info"><div class="name">ナナホシ管弦楽団/岩見陸official</div><div class="handle">@nanakan927</div></div></div><div class="desc-wrap"><div class="desc">Vocaloid P.
+ナナホシ管弦楽団(Nanahoshi orchestra) / 岩見陸(Iwami Takashi)
+Official Channel
+
+制作ご依頼は⇒https://butaient.com/
+
+岩見 陸「結び目」(オリジナルアニメ『NINJA SKOOLER』パイロットムービー劇中歌)
+⇒https://iwami-takashi.bfan.link/Knots
+
+カロンズベカラズ(島爺×ナナホシ管弦楽団)
+⇒(https://www.youtube.com/watch?v=D2YGpt06KJc)
+
+代表作:『抜錨』『失楽ペトリ』『おねがいダーリン』『デリヘル呼んだら君が来た』etc...
+guitarist/composer/singer/songwriter
+
+
+オケ・歌詞まとめ
+⇒https://www.dropbox.com/sh/nuje4ig9kjsb8ep/AACxzUbrIx-moGTaAZzNkvtFa?dl=0</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@nanakan927" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">98位</span><div class="no">No.588</div></div><div class="subs"><span>登録者</span> 17.7万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_mi5iojxVW0eFO8GtMY9ShtY1he2goI3LYN-ifDsHKcBto=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;O&lt;/div&gt;'"><div class="profile-info"><div class="name">Omoi</div><div class="handle">@omoi</div></div></div><a class="go" href="https://www.youtube.com/@omoi" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">99位</span><div class="no">No.159</div></div><div class="subs"><span>登録者</span> 17.5万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_n_5mnpkzk3vKaUtJ9YDL9d1nNRuJvRraPWuSVQIpBN=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;ぐ&lt;/div&gt;'"><div class="profile-info"><div class="name">ぐちり / Guchiry</div><div class="handle">@guchiry</div></div></div><div class="desc-wrap"><div class="desc">ぐちり公式YouTubeチャンネルにようこそ！
+
+ご連絡の方はこちらをご確認ください → https://bomlessrace.wixsite.com/guchiry/contact
+中国でのご依頼はこちらにご連絡ください → Guchiry123@163.com</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@guchiry" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div><div class="card"><div class="card-top"><div class="card-left"><span class="rank">100位</span><div class="no">No.241</div></div><div class="subs"><span>登録者</span> 17.3万人</div></div><div class="profile"><img class="avatar" src="https://yt3.ggpht.com/wWQi6LDWITUXTm_DO1gdJsukP6sl8JrT7KDUfEjE1Thr2VwV7TKXdL1iuhQOq9vINlzQmfW4=s240-c-k-c0x00ffffff-no-rj" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=avatar-fallback&gt;雄&lt;/div&gt;'"><div class="profile-info"><div class="name">雄之助/Yunosuke</div><div class="handle">@yunosuke23</div></div></div><div class="desc-wrap"><div class="desc">曲を作るひと
+
+依頼などあれば (yunosuke.mgmt@gmail.com) にご連絡宜しくお願い致します。
+
+▽雄之助/Yunosuke
+https://lit.link/bass_ynk</div><button class="btn-more show" type="button">全文表示 ▼</button></div><a class="go" href="https://www.youtube.com/@yunosuke23" target="_blank" rel="noopener">YouTubeチャンネルを見る ›</a></div></main>
+<div id="pager"><button class="pg on" data-p="1">1</button><button class="pg" data-p="2">2</button><span class="dots">···</span><button class="pg" data-p="6">6</button><button class="pg" data-p="7">7</button><button class="pg" data-p="2">›</button></div>
 <script>
 // データ配列 D の構造:
 // [0:名前, 1:ハンドル, 2:URL, 3:説明文, 4:タグ配列, 5:登録者数, 6:アイコンURL]
@@ -762,7 +1087,7 @@ var D=[
 ["†††room","@daga_room","https://www.youtube.com/@daga_room","はじめまして、†††(十字三連)と申します。\nこの度はお立ち寄り頂きありがとうございます。\n\n基本的に絵や漫画を描いて生きている人です。\n3L問わずすべて描きます。全部好きです。\nボカロはリンちゃん推しであり鏡音推しです。\n\nhistory▸▹\n2014/10/27　登録\n2020/04/12　音楽投稿開始\n2020/10/05　ヘッダー画像設定(リン、レン、十架)\n2021/03/11　ヘッダー画像にだーつちゃん追加\n2022/06/29　チャンネル登録者数100人突破(ありがとうございます！)\n2024/05/29　ヘッダー画像にミク&テト追加",[],705,"https://yt3.ggpht.com/G3P8iYhbho52brWiJVoT8f3e9DwJLgeO4RRUAUjMiczKX1Wnb-30KGgiqp3OOPkJebg5H_9CyQ=s240-c-k-c0x00ffffff-no-rj","UCAF97iCIQAmUzx7h9ZA3GmA"],
 ["肥えた犬","@big_and_fat_dog","https://www.youtube.com/@big_and_fat_dog","ボカロPです\nI’m Vocaloid producer.",[],185,"https://yt3.ggpht.com/sbKNC9wU4hFiw5L5rvzKqGKVYxW9BKsRqJjWdz7ZJwkxeMYgLLeDWW5cEcFO1wCRR-66KLD0baQ=s240-c-k-c0x00ffffff-no-rj","UC7avO6KjC2X5w-QjcCJ3mWQ"]
 ];
-// 今日の新曲コーナー用データ: items = [チャンネル名, チャンネルURL, アイコンURL, 動画ID, タイトル, 公開日時(ISO)]
+// 今週の新曲コーナー用データ: items = [チャンネル名, チャンネルURL, アイコンURL, 動画ID, タイトル, 公開日時(ISO)]
 var NEW_SONGS={"updated":"2026-12-13T04:33:38.738Z","items":[["IVI-III.(イヴィーさん。)","https://www.youtube.com/@ivi-iii.イヴィーさん","https://yt3.ggpht.com/pVx9dO9CDQY3Wg4mqqS-VfO30m38yCJdSMy4LGML3z3lc9NH9txdB0OllnXV3twZB8fFlXYoz2w=s240-c-k-c0x00ffffff-no-rj","sVD-0QDIJRk","如何様ファンタジア/初音ミク&重音テト (Ikasama Fantasia / Hatsune Miku & Kasane Teto)","2026-12-12T15:00:26Z",1,1],["ゆんすけ","https://www.youtube.com/@yunsuke.p","https://yt3.ggpht.com/AhJvcmhvqAsvbfB7ZIJv_T8UaxKK8uYW4VHF6w2SBIYxDxY3TRupc55pSlho916a2QE_NWbZVw=s240-c-k-c0x00ffffff-no-rj","mYcoCtOOIe4","マネキン色に染めないで/初音ミク","2026-12-12T12:00:25Z",1,1],["めそ²(おこげ)","https://www.youtube.com/@kogeme-okoge","https://yt3.ggpht.com/diVoXYD-XZzZl6qf1bMlJggvzZ2GYOZ3nhjOigY7dHPvUfqD3zUdsLS3WxSsL3pzl7uuZlYC=s240-c-k-c0x00ffffff-no-rj","K_7MHvKQhec","檻（Paradise Lost）ft.花隈千冬","2026-12-12T09:00:31Z",1,1],["シグレコード","https://www.youtube.com/@shigurecode","https://yt3.ggpht.com/BZlCrfYZ6LBjl-23R_hSjs0ogrYU27jTMlWy2IlAwCGnMR_XzNIcZ9tSp8ZbOa4GzLQA76vLD1Q=s240-c-k-c0x00ffffff-no-rj","MIqRMc1ou2g","トーテーネッサーカー - シグレコード feat.重音テト -","2026-12-12T08:05:18Z",1,1],["まれん","https://www.youtube.com/@ik_maren","https://yt3.ggpht.com/KUb3-oYUOd-_bviMNPHgMKaRfpFMd1uo3qiA12Z9H7cRpZMIa1Z-s0cm9E-pT4OfPk4zSeYKGA=s240-c-k-c0x00ffffff-no-rj","Jrsk-k_-y38","あなたは何を望みますか？","2026-12-11T15:00:29Z",1,1],["halyosy","https://www.youtube.com/@halyosy","https://yt3.ggpht.com/ytc/AIdro_lQvzesK_rCgge4TX-8NkBX3w89JoAeUizkDBL6STvsjS8=s240-c-k-c0x00ffffff-no-rj","9iwM47qMZ_c","【崩壊：スターレイル】オンパロス宇宙協奏曲 ft. 可不, GUMI / halyosy×33Guma - HoYoFair","2026-12-11T14:00:28Z",1,1],["Mitchie M","https://www.youtube.com/@mitchiem","https://yt3.ggpht.com/ytc/AIdro_lYCu9irb1JyaSllIoYmsy5nI0Al23JD0WFa7lVO-slDA=s240-c-k-c0x00ffffff-no-rj","pMTGh8fIAGs","【崩壊：スターレイル】最強魔法少女 ft. GUMI | Mitchie M / am - HoYoFair","2026-12-11T12:30:32Z",1,1],["mothy akuno","https://www.youtube.com/@mothyakuno7098","https://yt3.ggpht.com/ytc/AIdro_l7qHxpFMXCFRO259zsedBOROtjOWetJ6MvkbVD0CV_Lg=s240-c-k-c0x00ffffff-no-rj","Cz0Ti-PzoW4","【mothy】Revolution Red / MEIKO【official】","2026-12-11T03:00:05Z",1,1],["なそに","https://www.youtube.com/@koukokunoshina","https://yt3.ggpht.com/RY-uvW4pYzIZrkqhXBZYxvmN2AeRnfIF01CryUmE474ateRROQRKNFFLXiIivAl0fI9Hjsdz0ok=s240-c-k-c0x00ffffff-no-rj","hR6iroQu5xs","塗炭の花 - AI ナースロボ＿タイプＴ","2026-12-10T10:00:07Z",1,1],["こめだわら","https://www.youtube.com/@komedawara001","https://yt3.ggpht.com/XcJniXiuVKiLaw3ysMHUSBhtBKudVPkoX6ZfyWjBq0ilnvH2U1f6Z4eha1aF-K8NDHW_7QCT6Q=s240-c-k-c0x00ffffff-no-rj","QX0DnPTfU3g","ナタリズム - YiXi&音街ウナ","2026-12-10T09:15:50Z",1,1],["武田雄大 Yudai Takeda","https://www.youtube.com/@yudaitakeda","https://yt3.ggpht.com/aq6gmwHQbiaiJo6dnJK0Zl55A-u7vNfTsHLrNUL9p7Lmt2c35ME0bDZ_iPQv4fK7W1onhNkHow=s240-c-k-c0x00ffffff-no-rj","_qxPlyn3xBo","­ ­","2026-12-10T08:48:47Z",1,1]]};
 
 var PER=100,P=1,L=document.getElementById('list'),Q=document.getElementById('q'),S=document.getElementById('sort'),R_BTN=document.getElementById('reshuffleBtn'),C=document.getElementById('count'),G=document.getElementById('pager');
@@ -979,9 +1304,8 @@ function buildPublicHtml(){
   rawHtml = rawHtml.replace(/var D=\[[\s\S]*?\n\];/, serializedD);
   rawHtml = rawHtml.replace(/<section id="newSongs"[\s\S]*?<\/section>/, function(){ return nsPublicSection(); });
   return rawHtml.replace(/var NEW_SONGS=[^\n]*;/, function(){
-    // 一般公開用ファイルには、公開に設定した曲だけを埋め込む（非公開の候補は含めない）
-    var pub = { updated: NEW_SONGS.updated, items: (NEW_SONGS.items || []).filter(function(it){ return it[7] === 1; }) };
-    return 'var NEW_SONGS=' + JSON.stringify(pub) + ';';
+    // 一般公開用ファイルには、公開に設定した今週の曲だけを埋め込む（非公開の曲は動画IDだけ記録）
+    return 'var NEW_SONGS=' + JSON.stringify(nsExportData()) + ';';
   });
 }
 
@@ -1011,10 +1335,22 @@ async function copyPublicHtml(){
 }
 
 FETCH_BTN.addEventListener('click', fetchAllSubscribers);
-// ===== 今日の新曲コーナー =====
+// ===== 今週の新曲コーナー（月曜0:00〜日曜24:00・日本時間で集計。月曜になった瞬間に自動でリセット） =====
 // items = [チャンネル名, チャンネルURL, アイコンURL, 動画ID, タイトル, 公開日時(ISO), ボカロ判定(0/1), 一般公開(0/1)]
+// NEW_SONGS = { updated, week(集計週の開始日時), splitDay(7分割モードで最後に確認した日), items, hid(非公開にした曲のID), rej(曲でないと判定した動画のID) }
+var API_DAILY_LIMIT = 10000;   // YouTube APIの1日の無料枠
 function jstDate(iso){ return new Date(Date.parse(iso) + 9*3600*1000).toISOString(); }
 function mdOf(j){ return j.slice(5,7).replace(/^0/,'') + '/' + j.slice(8,10).replace(/^0/,''); }
+// 日本時間の「今週の月曜0:00」のミリ秒（実時間）
+function weekStartMs(nowMs){
+  var t = new Date(nowMs + 9*3600*1000);
+  var dow = (t.getUTCDay() + 6) % 7;                       // 月=0 … 日=6
+  return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() - dow) - 9*3600*1000;
+}
+function dayNumJst(nowMs){ return Math.floor((nowMs + 9*3600*1000) / 86400000); }
+function weekLabel(ws){
+  return mdOf(jstDate(new Date(ws).toISOString())) + '(月)〜' + mdOf(jstDate(new Date(ws + 6*86400000).toISOString())) + '(日)';
+}
 
 // 曲ではない動画（歌ってみた・配信・告知など）を除外するためのタイトル判定
 var NS_EXCLUDE = /(歌ってみた|踊ってみた|弾いてみた|叩いてみた|歌わせて|歌枠|カバー|\bcover\b|配信|生放送|切り抜き|実況|解説|講座|メイキング|制作過程|作業風景|告知|お知らせ|雑談|vlog|shorts|XFD|クロスフェード|ティザー|teaser|予告|トレーラー|trailer|\blive\b|ライブ映像|ASMR|コメント返信|報告|アンケート|募集|ご挨拶|振り返り|質問)/i;
@@ -1028,15 +1364,18 @@ function parseDur(d){
   return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
 }
 
+
+// 今週（月〜日）に公開された曲だけを新しい順に並べる。admin=true なら候補すべて、false なら一般公開に設定した曲だけ
 function nsItems(admin){
-  var items = (NEW_SONGS.items || []).slice();
+  var ws = weekStartMs(Date.now()), we = ws + 7*86400000;
+  var items = (NEW_SONGS.items || []).filter(function(it){ var t = Date.parse(it[5]); return t >= ws && t < we; });
   items.sort(function(a,b){ return Date.parse(b[5]) - Date.parse(a[5]); });
   return admin ? items : items.filter(function(it){ return it[7] === 1; });
 }
 
 function nsCard(it, admin){
   var j = jstDate(it[5]);
-  var when = (admin ? mdOf(j) + ' ' : '') + j.slice(11,16) + '公開';
+  var when = mdOf(j) + ' ' + j.slice(11,16) + '公開';
   var inner = '<a class="ns-card" href="https://www.youtube.com/watch?v=' + esc(it[3]) + '" target="_blank" rel="noopener">'
     + '<img class="ns-thumb" src="https://i.ytimg.com/vi/' + esc(it[3]) + '/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">'
     + '<div class="ns-body"><div class="ns-title">' + esc(it[4]) + '</div>'
@@ -1049,40 +1388,26 @@ function nsCard(it, admin){
 }
 
 function nsAdminCountText(){
-  var all = NEW_SONGS.items || [];
+  var all = nsItems(true);
   var pub = all.filter(function(it){ return it[7] === 1; }).length;
   return '管理人表示：チェックを入れた曲だけが一般公開されます（公開 ' + pub + '曲 / 候補 ' + all.length + '曲）';
 }
 
-// admin=true: 管理人用（候補すべて＋チェックボックス） / false: 一般公開用（公開に設定した曲だけ）
+// admin=true: 管理人用（今週の候補すべて＋チェックボックス） / false: 一般公開用（公開に設定した今週の曲だけ）
 function buildNsHtml(admin){
+  var ws = weekStartMs(Date.now());
   var items = nsItems(admin);
+  var head = '<h2>🎵 今週の<span>新曲</span>コーナー</h2>';
   if(items.length === 0){
-    return admin
-      ? '<h2>🎵 今日の<span>新曲</span>コーナー</h2><div class="ns-empty">まだ候補がありません。管理人パネルの「★ 今日の新曲を更新」を押してください。</div>'
-      : '';
+    if(admin) return head + '<p class="ns-meta">' + esc(weekLabel(ws)) + '</p><div class="ns-empty">今週の候補はまだありません。管理人パネルの「★ 今週の新曲を更新」を押してください。</div>';
+    if(NEW_SONGS.updated) return head + '<p class="ns-meta">' + esc(weekLabel(ws)) + '</p><div class="ns-empty">今週の新曲はまだありません。月曜0時にリセットされ、更新されるたびに追加されます。</div>';
+    return '';
   }
-  var shown = items, title = '今日の<span>新曲</span>', meta = '';
-  if(!admin){
-    var todayJst = jstDate(new Date().toISOString()).slice(0,10);
-    var latestDay = jstDate(items[0][5]).slice(0,10);
-    var showDay = (latestDay > todayJst) ? todayJst : latestDay;
-    shown = items.filter(function(it){ return jstDate(it[5]).slice(0,10) === showDay; });
-    if(shown.length === 0) shown = items.slice(0,1);
-    if(showDay !== todayJst){
-      title = mdOf(showDay) .replace('/','月') + '日の<span>新曲</span>';
-      meta = '（今日の新曲はまだ見つかっていません）';
-    }
-    meta = '全' + shown.length + '曲' + (meta ? ' ' + meta : '');
-    if(NEW_SONGS.updated){
-      var u = jstDate(NEW_SONGS.updated);
-      meta += ' ／ ' + mdOf(u) + ' ' + u.slice(11,16) + ' 更新';
-    }
-  }
-  var html = '<h2>🎵 ' + title + 'コーナー</h2>'
-    + (admin ? '<p class="ns-adm" id="nsAdminCount">' + esc(nsAdminCountText()) + '</p>' : '<p class="ns-meta">' + esc(meta) + '</p>')
-    + '<div class="ns-row">' + shown.map(function(it){ return nsCard(it, admin); }).join('') + '</div>';
-  return html;
+  var meta = weekLabel(ws) + ' ／ 全' + items.length + '曲';
+  if(!admin && NEW_SONGS.updated){ var u = jstDate(NEW_SONGS.updated); meta += ' ／ ' + mdOf(u) + ' ' + u.slice(11,16) + ' 更新'; }
+  return head
+    + (admin ? '<p class="ns-meta">' + esc(weekLabel(ws)) + '</p><p class="ns-adm" id="nsAdminCount">' + esc(nsAdminCountText()) + '</p>' : '<p class="ns-meta">' + esc(meta) + '</p>')
+    + '<div class="ns-row">' + items.map(function(it){ return nsCard(it, admin); }).join('') + '</div>';
 }
 
 function renderNewSongs(){
@@ -1104,18 +1429,35 @@ NS_BOX.addEventListener('change', function(e){
   enableExportButtons();
 });
 
-// 公開用HTMLに埋め込む「今日の新曲」セクション（一般閲覧者向け）
+// 公開用HTMLに埋め込む「今週の新曲」セクション（一般閲覧者向け）
 function nsPublicSection(){
   var html = buildNsHtml(false);
   return '<section id="newSongs" class="ns"' + (html ? '' : ' style="display:none"') + '>' + html + '</section>';
 }
+// 公開用ファイルに埋め込む新曲データ（公開に設定した曲だけ。非公開の曲は動画IDだけ記録して選択を引き継ぐ）
+function nsExportData(){
+  var ws = weekStartMs(Date.now());
+  var items = (NEW_SONGS.items || []).filter(function(it){ return Date.parse(it[5]) >= ws; });
+  var hid = items.filter(function(it){ return it[7] !== 1; }).map(function(it){ return it[3]; });
+  (NEW_SONGS.hid || []).forEach(function(v){ if(hid.indexOf(v) < 0) hid.push(v); });
+  return {
+    updated: NEW_SONGS.updated || '',
+    week: NEW_SONGS.week || '',
+    splitDay: NEW_SONGS.splitDay || 0,
+    items: items.filter(function(it){ return it[7] === 1; }),
+    hid: hid,
+    rej: NEW_SONGS.rej || []
+  };
+}
 
-// 全チャンネルの最新アップロードを調べ、曲だけを候補にする（管理人用）
+// 全チャンネルの今週の投稿を調べて、曲だけを候補にする（管理人用）
+// 確認に必要なAPI量が1日の上限(1万)を超える場合は、7日に分けて確認する（1日1回、約1/7ずつ）
 async function fetchNewSongs(){
   var apiKey = getValidApiKey();
   if(!apiKey) return;
-  NEWS_BTN.disabled = true;
+  var nowMs = Date.now(), ws = weekStartMs(nowMs), wsIso = new Date(ws).toISOString(), today = dayNumJst(nowMs);
   var base = 'https://www.googleapis.com/youtube/v3/';
+  var fatalHit = false;
   function checkErr(json){
     if(json.error){
       var reason = json.error.errors && json.error.errors[0] && json.error.errors[0].reason;
@@ -1124,12 +1466,23 @@ async function fetchNewSongs(){
       throw e;
     }
   }
+  // 7分割するかどうか（確認に必要なAPI量の目安 = チャンネル数 + ID未取得分 + 予備）
+  D.forEach(function(r){
+    if(!r[7]){ var m0 = r[2].match(/\/channel\/(UC[a-zA-Z0-9_-]+)/); if(m0) r[7] = m0[1]; }
+  });
+  var needIds = D.filter(function(r){ return !r[7]; });
+  var estimate = D.length + needIds.length + 100;
+  var split = estimate > API_DAILY_LIMIT;
+  var batchSize = split ? Math.ceil(D.length / 7) : D.length;
+  if(split && NEW_SONGS.splitDay === today){
+    STATUS.textContent = '✅ 7分割モード：今日の分の確認はすでに完了しています。明日また押してください。';
+    return;
+  }
+  NEWS_BTN.disabled = true;
   try {
-    // 1. チャンネルIDが未取得のものを解決する
-    D.forEach(function(r){
-      if(!r[7]){ var m = r[2].match(/\/channel\/(UC[a-zA-Z0-9_-]+)/); if(m) r[7] = m[1]; }
-    });
-    var need = D.filter(function(r){ return !r[7]; });
+    // 1. チャンネルIDが未取得のものを解決する（7分割モードでは1日の予算の範囲で少しずつ）
+    var idBudget = split ? Math.max(0, API_DAILY_LIMIT - 1000 - batchSize - 300) : needIds.length;
+    var need = needIds.slice(0, idBudget);
     for(var i = 0; i < need.length; i += 10){
       var b = need.slice(i, i + 10);
       STATUS.textContent = 'チャンネルIDを確認中... (' + Math.min(i + 10, need.length) + '/' + need.length + ')';
@@ -1140,39 +1493,50 @@ async function fetchNewSongs(){
           var res = await fetch(base + 'channels?part=id&forHandle=' + encodeURIComponent(decodeURIComponent(hm[1])) + '&key=' + encodeURIComponent(apiKey));
           var json = await res.json(); checkErr(json);
           if(json.items && json.items[0]) r[7] = json.items[0].id;
-        } catch(e){ if(e.fatal) throw e; }
+        } catch(e){ if(e.fatal){ fatalHit = true; throw e; } }
       }));
     }
-    // 2. 各チャンネルの最新アップロードを取得（直近3日以内）
+    // 2. 今週の状態を引き継ぐ（月曜になっていれば、先週分は自動的に捨てる）
+    var sameWeek = NEW_SONGS.week === wsIso;
+    var prevItems = (NEW_SONGS.items || []).filter(function(it){ return Date.parse(it[5]) >= ws; });
+    var known = {}; prevItems.forEach(function(it){ known[it[3]] = it; });
+    var hid = {}; (sameWeek ? (NEW_SONGS.hid || []) : []).forEach(function(v){ hid[v] = 1; });
+    prevItems.forEach(function(it){ if(it[7] !== 1) hid[it[3]] = 1; });
+    var rej = {}; (sameWeek ? (NEW_SONGS.rej || []) : []).forEach(function(v){ rej[v] = 1; });
+
+    // 3. 確認するチャンネルを決める（7分割モードでは、確認が一番古いチャンネルから1/7ずつ）
     var targets = D.filter(function(r){ return r[7] && r[7].indexOf('UC') === 0; });
-    var cutoff = Date.now() - 72*3600*1000;
+    if(split){
+      targets = targets.map(function(r, ix){ return [r, ix]; })
+        .sort(function(a, b){ return ((a[0][8] || 0) - (b[0][8] || 0)) || (a[1] - b[1]); })
+        .slice(0, batchSize).map(function(x){ return x[0]; });
+    }
     var cand = [], seen = {};
     for(var j = 0; j < targets.length; j += 10){
       var bt = targets.slice(j, j + 10);
-      STATUS.textContent = '新着動画を確認中... (' + Math.min(j + 10, targets.length) + '/' + targets.length + ')　候補: ' + cand.length;
+      STATUS.textContent = (split ? '【7分割モード】' : '') + '今週の投稿を確認中... (' + Math.min(j + 10, targets.length) + '/' + targets.length + ')　候補: ' + cand.length;
       await Promise.all(bt.map(async function(r){
         try {
           var pl = 'UU' + r[7].slice(2);
-          var res = await fetch(base + 'playlistItems?part=snippet,contentDetails&maxResults=5&playlistId=' + encodeURIComponent(pl) + '&key=' + encodeURIComponent(apiKey));
+          var res = await fetch(base + 'playlistItems?part=snippet,contentDetails&maxResults=10&playlistId=' + encodeURIComponent(pl) + '&key=' + encodeURIComponent(apiKey));
           var json = await res.json(); checkErr(json);
+          if(split) r[8] = today;                                        // 確認した日を記録
           (json.items || []).forEach(function(it){
             var vid = it.contentDetails && it.contentDetails.videoId;
             var at = it.contentDetails && it.contentDetails.videoPublishedAt;
             var ttl = it.snippet && it.snippet.title;
-            if(!vid || !at || !ttl || seen[vid]) return;
+            if(!vid || !at || !ttl || seen[vid] || known[vid] || rej[vid]) return;
             if(ttl === 'Private video' || ttl === 'Deleted video') return;
-            if(Date.parse(at) < cutoff || Date.parse(at) > Date.now() + 3600*1000) return;
-            if(NS_EXCLUDE.test(ttl)) return;
+            if(Date.parse(at) < ws || Date.parse(at) > nowMs + 3600*1000) return;   // 今週（月曜0時以降）の動画だけ
+            if(NS_EXCLUDE.test(ttl)){ rej[vid] = 1; return; }
             seen[vid] = 1;
             cand.push({ row: r, vid: vid, at: at, title: ttl });
           });
-        } catch(e){ if(e.fatal) throw e; }
+        } catch(e){ if(e.fatal){ fatalHit = true; throw e; } }
       }));
     }
-    // 3. 動画の詳細（長さ・ライブ配信かどうか・概要欄・タグ）で曲かどうかを判定
-    var prev = {};
-    (NEW_SONGS.items || []).forEach(function(it){ prev[it[3]] = it; });
-    var found = [];
+    // 4. 新しく見つかった動画の詳細（長さ・ライブ配信かどうか・概要欄・タグ）で、曲かどうかを判定
+    var added = [];
     for(var k = 0; k < cand.length; k += 50){
       var chunk = cand.slice(k, k + 50);
       STATUS.textContent = '曲かどうかを判定中... (' + Math.min(k + 50, cand.length) + '/' + cand.length + ')';
@@ -1182,27 +1546,43 @@ async function fetchNewSongs(){
       (json2.items || []).forEach(function(v){ vmap[v.id] = v; });
       chunk.forEach(function(c){
         var v = vmap[c.vid];
-        if(!v) return;
-        if(v.liveStreamingDetails) return;                              // 配信・配信アーカイブ
-        if(v.snippet && v.snippet.liveBroadcastContent && v.snippet.liveBroadcastContent !== 'none') return;
+        if(!v){ return; }
+        var ok = true;
+        if(v.liveStreamingDetails) ok = false;                          // 配信・配信アーカイブ
+        if(v.snippet && v.snippet.liveBroadcastContent && v.snippet.liveBroadcastContent !== 'none') ok = false;
         var sec = parseDur(v.contentDetails && v.contentDetails.duration);
-        if(sec <= 60 || sec > 15*60) return;                            // ショート動画・長尺（作業用など）を除外
+        if(sec <= 60 || sec > 15*60) ok = false;                        // ショート動画・長尺を除外
         var sn = v.snippet || {};
         var text = c.title + '\n' + (sn.description || '') + '\n' + (sn.tags || []).join(' ');
-        if(/#shorts/i.test(text)) return;
+        if(/#shorts/i.test(text)) ok = false;
+        if(!ok){ rej[c.vid] = 1; return; }
         var vocal = (NS_VOCAL.test(text) || NS_VOCAL_CS.test(text)) ? 1 : 0;
-        var old = prev[c.vid];
-        var pub = old && old[7] !== undefined ? old[7] : vocal;          // 前回の公開/非公開の選択は引き継ぐ。新規はボカロ判定のものだけ公開
-        found.push([c.row[0], c.row[2], c.row[6] || '', c.vid, c.title, c.at, vocal, pub]);
+        var pub = hid[c.vid] ? 0 : vocal;                                // 以前に非公開にした曲は非公開のまま。新規はボカロ判定の曲だけ公開
+        added.push([c.row[0], c.row[2], c.row[6] || '', c.vid, c.title, c.at, vocal, pub]);
       });
     }
-    found.sort(function(a,b){ return Date.parse(b[5]) - Date.parse(a[5]); });
-    NEW_SONGS = { updated: new Date().toISOString(), items: found };
+    var items = prevItems.concat(added);
+    items.sort(function(a,b){ return Date.parse(b[5]) - Date.parse(a[5]); });
+    NEW_SONGS = {
+      updated: new Date().toISOString(),
+      week: wsIso,
+      splitDay: (split && !fatalHit) ? today : (NEW_SONGS.splitDay || 0),
+      items: items,
+      hid: Object.keys(hid),
+      rej: Object.keys(rej)
+    };
     renderNewSongs();
     enableExportButtons();
-    var pubN = found.filter(function(x){ return x[7] === 1; }).length;
-    STATUS.textContent = '✅ 完了！曲の候補 ' + found.length + '曲のうち、ボカロ判定の ' + pubN + '曲を公開に設定しました。コーナー内のチェックで調整し、「HTMLコードをコピー」で保存してください。';
+    var pubN = items.filter(function(x){ return x[7] === 1; }).length;
+    var tail = '';
+    if(split){
+      var covered = D.filter(function(r){ return r[8] && r[8] > today - 7; }).length;
+      tail = '（7分割モード：直近7日で確認済み ' + covered + ' / ' + D.length + '人。毎日1回押すと1週間で全員を確認できます）';
+    }
+    STATUS.textContent = '✅ 完了！今週の候補 ' + items.length + '曲（うち公開 ' + pubN + '曲）。新しく ' + added.length + '曲見つかりました。' + tail + ' 「HTMLコードをコピー」で保存してください。';
   } catch(err){
+    renderNewSongs();
+    enableExportButtons();
     STATUS.textContent = '❌ エラー: ' + (err.message || '通信エラー') + '（※APIの1日の利用上限に達した可能性もあります。翌日にもう一度お試しください）';
   } finally {
     NEWS_BTN.disabled = false;
@@ -1364,6 +1744,7 @@ R_BTN.addEventListener('click',function(){
 draw();
 renderNewSongs();
 </script>
+
 
 
 
